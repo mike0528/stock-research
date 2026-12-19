@@ -1,0 +1,2 @@
+stock_id,market,security_type,industry,is_financial,valid_from,valid_to,available_at,source_url
+6251,上市,普通股,電子零組件（研究分類）,false,2022-08-05,2022-08-25,2022-08-04T16:21:31+08:00,https://doc.twse.com.tw/server-java/t57sb01?step=1&co_id=6251&year=111&seamon=2&mtype=A

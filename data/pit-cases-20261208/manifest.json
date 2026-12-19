@@ -1,0 +1,10 @@
+{
+  "schema": 2,
+  "scope": "named_cases_only",
+  "code_sha256": "b9a9b644ea21cc010bb3fffcd7b9a18f9e392191a2f2e5be1ab25df8e242991f",
+  "files": {
+    "facts.csv": "1c0751bc48f06bbce7e4d63dd5c8cbf4787ce2ed13c329c568e9a9fc2c566013",
+    "events.csv": "cf1ded37129f19f089379af80473effe51e671d3007fdec6dbc59a8ad21fa86b",
+    "facts.duckdb": "1f15706695d1175fd457b850568b8a230c904537abcb269e75bad1eeeb0a9064"
+  }
+}

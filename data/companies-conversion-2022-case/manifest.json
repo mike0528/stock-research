@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "market_manifest_sha256": "b827cef3687b57e4e0ecf130a47ef51bdc64b3c91f495bcff10b1d8f88e27f1d",
+  "code_sha256": "f0908de18c4f2868622dce4206d44b8da1ac04234445503e72a4c79b9d93b21c",
+  "start": "2022-08-10",
+  "end": "2022-08-26",
+  "sources": {
+    "raw/3715-prices.json": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=3715&start_date=2022-08-10&end_date=2022-08-26",
+      "sha256": "610c6f1cbbe7545df25abb1f2352674f7ea44a39abdd328c83517c59a9ba866d",
+      "fetched_at": "2026-12-08T17:49:52.993230+08:00"
+    },
+    "raw/3715-dividends.json": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&data_id=3715&start_date=2022-08-10&end_date=2022-08-26",
+      "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+      "fetched_at": "2026-12-08T17:49:53.545162+08:00"
+    },
+    "raw/3715-splits.json": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&data_id=3715&start_date=2022-08-10&end_date=2022-08-26",
+      "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+      "fetched_at": "2026-12-08T17:49:53.827979+08:00"
+    },
+    "raw/3715-reductions.json": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&data_id=3715&start_date=2022-08-10&end_date=2022-08-26",
+      "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+      "fetched_at": "2026-12-08T17:49:54.031341+08:00"
+    },
+    "raw/6251-prices.json": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=6251&start_date=2022-08-10&end_date=2022-08-26",
+      "sha256": "a9e3957aa9a3226ba2195833fb6d95279363746484e29b2df557428b1c46024f",
+      "fetched_at": "2026-12-08T17:49:54.213431+08:00"
+    },
+    "raw/6251-dividends.json": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&data_id=6251&start_date=2022-08-10&end_date=2022-08-26",
+      "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+      "fetched_at": "2026-12-08T17:49:54.398345+08:00"
+    },
+    "raw/6251-splits.json": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&data_id=6251&start_date=2022-08-10&end_date=2022-08-26",
+      "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+      "fetched_at": "2026-12-08T17:49:54.580054+08:00"
+    },
+    "raw/6251-reductions.json": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&data_id=6251&start_date=2022-08-10&end_date=2022-08-26",
+      "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+      "fetched_at": "2026-12-08T17:49:54.763877+08:00"
+    }
+  },
+  "coverage": {
+    "3715": {
+      "first": "2022-08-25",
+      "last": "2022-08-26",
+      "trades": 2,
+      "returns": 1
+    },
+    "6251": {
+      "first": "2022-08-10",
+      "last": "2022-08-12",
+      "trades": 3,
+      "returns": 2
+    }
+  },
+  "table_sha256": "1e1dfe895ee05c2633b0e52549636fabf2511627d0ae1a0bb73ce6379ae9c118"
+}

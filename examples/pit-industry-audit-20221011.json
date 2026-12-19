@@ -1,0 +1,27 @@
+{
+  "captured_at": "2026-12-06T15:08:40+08:00",
+  "period_date": "2022-10-11",
+  "availability_assessment": "Retrospective 2026 response; first-publication timestamp and subsequent revisions not verified. Not authorized as an available_at for historical classification.",
+  "samples": [
+    {
+      "stock_id": "1216",
+      "name": "統一",
+      "table_title": "111年10月11日 每日收盤行情(食品工業)",
+      "close": 65.8,
+      "turnover": 770539542,
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20221011&type=02&response=json",
+      "response_sha256": "ea9a44d94339bf7cf2750bdc42fd3df22eac58f8d7f3c64a2ed30c049c6c07e5",
+      "table_rows": 22
+    },
+    {
+      "stock_id": "2330",
+      "name": "台積電",
+      "table_title": "111年10月11日 每日收盤行情(半導體業)",
+      "close": 401.5,
+      "turnover": 44572345642,
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20221011&type=24&response=json",
+      "response_sha256": "5f16d898959b5e3fc5074f15d3a6515bbd42d83f6c91f27d1156a36c044117c0",
+      "table_rows": 82
+    }
+  ]
+}

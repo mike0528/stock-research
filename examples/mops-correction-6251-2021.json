@@ -1,0 +1,33 @@
+{
+  "captured_date": "2026-12-06",
+  "source_endpoint": "https://mopsov.twse.com.tw/mops/web/ajax_t56sb31_q1",
+  "method": "POST",
+  "content_type": "application/x-www-form-urlencoded",
+  "parameters": {
+    "step": "1",
+    "firstin": "1",
+    "off": "1",
+    "isQuery": "Y",
+    "TYPEK": "pub",
+    "year": "110",
+    "season": "04"
+  },
+  "response_excerpt": {
+    "company_id": "6251",
+    "company_name": "定穎",
+    "column_label": "公告日期",
+    "announcement_date": "20220504",
+    "report": "IFRSs個體財報",
+    "content": "更補正本公司110年度個體財務報告，一、第10頁個體權益變動表中國外營運機構財務報表換算之兌換差額及權益總額金額有誤；二、第50頁個體財務報表附註中20.員工福利、折舊及攤銷費用功能別彙總表更正金額及附註說明內容更正。",
+    "detail_parameters": {
+      "CID": "6251",
+      "YEAR_SEASON": "202104",
+      "RID": "5",
+      "DTYPE": "I3",
+      "SKEY": "8"
+    }
+  },
+  "detail_url": "https://mopsov.twse.com.tw/mops/web/t56sb31_q1?step=2&colorchg=1&TYPEK=pub&kind=&CID=6251&YEAR_SEASON=202104&RID=5&DTYPE=I3&SKEY=8&firstin=1",
+  "attachment_url": "https://mopsov.twse.com.tw/nas/t56sa23/202104/t56sa23_6251_202104_5_7_I3.pdf",
+  "assessment": "The index supplies a date but no time; its detailed page currently links the attachment. Historical integrity and version-at-publication of the attachment are not independently established. Do not assign this date as availability for the numeric values."
+}

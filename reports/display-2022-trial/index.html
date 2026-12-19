@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>台股盤前研究展示版｜固定快照重播</title>
+  <style>
+:root {
+  --bg: #f3f0e8;
+  --panel: #fffdf8;
+  --panel-2: #f8f4ea;
+  --ink: #1f2a30;
+  --muted: #5e6a70;
+  --line: #ddd5c6;
+  --teal: #0f5c5c;
+  --teal-dark: #0a4242;
+  --danger: #a32119;
+  --danger-bg: #fbe7e3;
+  --warn: #9a5a08;
+  --warn-bg: #fdf0d8;
+  --recovery: #1c5d86;
+  --recovery-bg: #e5f0f7;
+  --normal: #24633c;
+  --normal-bg: #e3f1e7;
+  --unknown: #5d666d;
+  --unknown-bg: #eceff1;
+  --shadow: 0 10px 28px rgba(31, 42, 48, 0.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+    "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.65;
+  font-size: 15px;
+}
+[hidden] { display: none !important; }
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--teal-dark); }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: rgba(15, 92, 92, 0.08);
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+}
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.topbar {
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.16), transparent 30%),
+    linear-gradient(135deg, #0a4242 0%, #0f5c5c 58%, #1b6f65 100%);
+  color: #f7fbf8;
+  padding: 38px 0 30px;
+  border-bottom: 4px solid #d7a64b;
+}
+.topbar .eyebrow { color: #bfe3d8; }
+.topbar h1 { margin: 4px 0 10px; font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: 0.02em; }
+.lede { max-width: 780px; margin: 0 0 18px; color: #e2f1ec; font-size: 1.02rem; }
+.eyebrow, .section-kicker {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.meta-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.14);
+  color: #f2fbf8;
+  font-size: 0.8rem;
+}
+.chip code { background: rgba(255, 255, 255, 0.13); color: #f2fbf8; }
+main { padding: 26px 0 46px; }
+.notice {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.notice-scope { border-left: 5px solid #d7a64b; }
+.notice h2 { margin: 0 0 6px; font-size: 1rem; }
+.notice p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.switch-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.switch-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.switch-button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+}
+.switch-button:hover { border-color: var(--teal); color: var(--teal-dark); transform: translateY(-1px); }
+.switch-button[aria-pressed="true"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.switch-button:focus-visible, .stock-link:focus-visible {
+  outline: 3px solid rgba(215, 166, 75, 0.65);
+  outline-offset: 2px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.market-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.market-head h2 { margin: 2px 0 4px; font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
+.muted { color: var(--muted); }
+.fineprint { color: var(--muted); font-size: 0.84rem; margin: 12px 0 0; }
+.target-card {
+  min-width: 250px;
+  max-width: 330px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.target-card.tone-danger { background: var(--danger-bg); border-color: #efb7ae; }
+.target-card.tone-warn { background: var(--warn-bg); border-color: #e8ca90; }
+.target-card.tone-normal { background: var(--normal-bg); border-color: #b9d9c2; }
+.target-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.target-value { font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; }
+.target-note { font-size: 0.84rem; color: var(--muted); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  vertical-align: middle;
+}
+.badge-danger { background: var(--danger-bg); color: var(--danger); border-color: #e8ada3; }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border-color: #e5c78f; }
+.badge-recovery { background: var(--recovery-bg); color: var(--recovery); border-color: #a9cbe0; }
+.badge-normal { background: var(--normal-bg); color: var(--normal); border-color: #acd3b9; }
+.badge-high { background: var(--danger-bg); color: var(--danger); border-color: #e8ada3; }
+.badge-medium { background: var(--warn-bg); color: var(--warn); border-color: #e5c78f; }
+.badge-low { background: var(--normal-bg); color: var(--normal); border-color: #acd3b9; }
+.badge-unknown { background: var(--unknown-bg); color: var(--unknown); border-color: #cdd4d8; }
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.metric-grid-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.metric {
+  background: var(--panel-2);
+  border: 1px solid #e7e0d3;
+  border-radius: 11px;
+  padding: 11px 12px;
+  min-width: 0;
+}
+.metric-label { display: block; color: var(--muted); font-size: 0.78rem; }
+.metric strong { display: block; font-size: 1.25rem; line-height: 1.3; margin: 2px 0; overflow-wrap: anywhere; }
+.metric strong.metric-text { font-size: 1rem; }
+.metric small { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+.cutoff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.cutoff {
+  border-left: 3px solid #d7a64b;
+  padding: 2px 0 2px 11px;
+}
+.cutoff span { display: block; color: var(--muted); font-size: 0.76rem; }
+.cutoff strong { display: block; font-size: 0.95rem; overflow-wrap: anywhere; }
+.cutoff small { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.section-head h2, .section-head h3 { margin: 2px 0 0; }
+.section-head h2 { font-size: 1.35rem; }
+.section-head h3 { font-size: 1.08rem; }
+.section-note { max-width: 700px; color: var(--muted); font-size: 0.88rem; margin: 0; }
+.table-wrap { overflow-x: auto; margin: 12px 0 4px; border: 1px solid var(--line); border-radius: 11px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: #fff; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #ece6da; vertical-align: top; }
+th { background: var(--panel-2); color: var(--muted); font-size: 0.78rem; letter-spacing: 0.03em; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stock-link {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 2px 4px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 750;
+  color: var(--teal-dark);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stock-link.is-active { background: var(--recovery-bg); border-color: #a9cbe0; text-decoration: none; }
+.mini-factor { display: flex; align-items: center; gap: 6px; margin: 2px 0; white-space: nowrap; }
+.mini-factor span:first-child { font-size: 0.84rem; }
+.recovery-card {
+  background: #f5f9fc;
+  border: 1px solid #b9d3e3;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+.recovery-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.recovery-card p { margin: 0 0 8px; color: var(--muted); font-size: 0.88rem; }
+.recovery-card table { background: transparent; }
+.stock-tabs { margin-top: 16px; }
+.stock-detail {
+  border-top: 1px dashed var(--line);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.stock-detail-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.stock-detail-head h3 { margin: 0; font-size: 1.25rem; }
+.stock-detail-head .muted { font-size: 0.86rem; }
+.cutoff-line { color: var(--muted); font-size: 0.82rem; margin: 4px 0 0; }
+.axis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.axis-block { background: var(--panel-2); border: 1px solid #e7e0d3; border-radius: 12px; padding: 13px 14px; }
+.axis-block h4 { margin: 0 0 8px; font-size: 0.95rem; }
+.evidence-item { background: #fff; border: 1px solid #ece6da; border-radius: 10px; padding: 10px 11px; margin-top: 8px; }
+.evidence-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.evidence-head strong { font-size: 0.9rem; }
+.evidence-item p { margin: 6px 0; font-size: 0.86rem; }
+.evidence-meta { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+.recovery-mini { margin-top: 14px; }
+.recovery-mini h4 { margin: 0 0 4px; font-size: 0.95rem; }
+.provenance-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0 16px; }
+.provenance-grid > div { background: var(--panel-2); border: 1px solid #e7e0d3; border-radius: 11px; padding: 11px 12px; }
+.provenance-grid span { display: block; color: var(--muted); font-size: 0.76rem; }
+.provenance-grid strong, .provenance-grid code { display: block; margin: 2px 0; overflow-wrap: anywhere; }
+.provenance-grid small { display: block; color: var(--muted); font-size: 0.78rem; }
+details { border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; margin: 8px 0; background: #fff; }
+summary { cursor: pointer; font-weight: 700; color: var(--teal-dark); }
+.source-table { margin-top: 10px; font-size: 0.8rem; }
+.source-table td, .source-table th { padding: 7px 8px; }
+.source-table .url { max-width: 430px; overflow-wrap: anywhere; }
+.hash { word-break: break-all; }
+.limitations-list { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 0.88rem; }
+.limitations-list li { margin: 4px 0; }
+footer { color: var(--muted); font-size: 0.8rem; padding: 0 0 30px; text-align: center; }
+@media (max-width: 860px) {
+  .metric-grid, .metric-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cutoff-grid, .provenance-grid { grid-template-columns: 1fr; }
+  .axis-grid { grid-template-columns: 1fr; }
+  .market-head { flex-direction: column; }
+  .target-card { max-width: none; width: 100%; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 15px; }
+  .panel { padding: 16px; }
+  .metric-grid, .metric-grid-3 { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; }
+  .topbar { background: #fff; color: #000; border-bottom: 1px solid #000; }
+  .topbar .eyebrow, .lede, .chip { color: #333; }
+  .chip { border-color: #999; background: #fff; }
+  .chip code { color: #000; background: #eee; }
+  .switch-row { display: none; }
+  .panel, .notice { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <p class="eyebrow">台股趨勢預判與選股研究</p>
+      <h1>盤前研究展示版</h1>
+      <p class="lede">用既有歷史快照重播市場風險卡與個股觀察卡。市場先決定持股上限，個股只用來觀察；不新增估值、混合排名或交易建議。</p>
+      <div class="meta-chips">
+        <span class="chip">市場快照 <code>b827cef3687b57e4</code></span>
+        <span class="chip">個股快照 <code>852fdc0e2f68b86e</code></span>
+        <span class="chip">覆核證據 <code>57812a4e9c68f107</code></span>
+        <span class="chip">重播日期 2 天</span>
+        <span class="chip">展示版・非交易建議</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="notice notice-scope" aria-label="展示版界線">
+      <h2>先看界線</h2>
+      <p>展示版：既有快照的市場風險卡與個股觀察卡；非每日自動更新、非選股排名、非估值、非交易建議。目前僅重播既有歷史快照；每日自動運行、前瞻帳本寫入與策略驗收分開處理。</p>
+    </section>
+    <nav class="switch-row" aria-label="選擇決策日期">
+      <span class="switch-label">決策日期</span>
+      <button type="button" class="switch-button" data-date-target="date-2022-10-12" aria-controls="date-2022-10-12" aria-pressed="true">2022-10-12・最高風險</button><button type="button" class="switch-button" data-date-target="date-2022-11-16" aria-controls="date-2022-11-16" aria-pressed="false">2022-11-16・修復</button>
+    </nav>
+    <div id="date-panels">
+      <section class="date-panel" id="date-2022-10-12">
+    <section class="panel market-card" aria-label="市場風險卡">
+      <div class="market-head">
+        <div>
+          <p class="section-kicker">市場風險卡</p>
+          <h2>2022-10-12 <span class="badge badge-danger">最高風險</span></h2>
+          <p class="muted">決策時點：2022-10-12 08:30 CST・下次覆核：下一個台股交易日 08:30</p>
+        </div>
+        <div class="target-card tone-danger">
+          <span class="target-label">股票目標部位上限</span>
+          <strong class="target-value">0%</strong>
+          <span class="target-note">可建議暫時清倉，實際成交另計</span>
+        </div>
+      </div>
+      <div class="metric-grid">
+        <div class="metric">
+          <span class="metric-label">台股前收距近 60 日高點</span>
+          <strong>-15.26%</strong>
+          <small>前收 13,106.03・在 60 日均線下：是</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">費半最近可用收盤</span>
+          <strong>2022-10-11</strong>
+          <small>近五日 -11.26%</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">較前一台股決策新增的美股報酬</span>
+          <strong>-2.50%</strong>
+          <small>費半對原始訊號：未抬高當日壓力</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">對照規則</span>
+          <strong class="metric-text">只看台股：最高風險</strong>
+          <small>費半深跌規則：最高風險</small>
+        </div>
+      </div>
+      <div class="cutoff-grid">
+        <div class="cutoff">
+          <span>台股資料截止</span>
+          <strong>2022-10-11 收盤</strong>
+          <small>決策使用決策日前最後一個台股收盤</small>
+        </div>
+        <div class="cutoff">
+          <span>費半資料截止</span>
+          <strong>2022-10-11 收盤</strong>
+          <small>收盤 2022-10-11；可用時點：台北 2022-10-12 04:00 CST（來源時區 2022-10-11 16:00 EDT）</small>
+        </div>
+        <div class="cutoff">
+          <span>市場快照</span>
+          <strong><code>b827cef3687b57e4</code></strong>
+          <small>快照範圍 2011-01-01 至 2023-12-31</small>
+        </div>
+      </div>
+      <p class="fineprint">市場狀態由台股及費半的固定規則重播。法人與信用因子尚未納入市場模型。 即使股票目標部位為 0%，仍保留觀察名單與個股風險。</p>
+    </section>
+    
+    <section class="panel" aria-label="個股風險因子卡">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">個股風險因子卡</p>
+          <h2>觀察名單</h2>
+        </div>
+        <p class="section-note">點選代號或下方觀察股按鈕可切換明細。個股評估供觀察，市場持股上限仍適用；跌後買價與復倉排序須另行重估。</p>
+      </div>
+      <p class="fineprint">股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度；分項是控制另一指數後的歷史關聯。營運衝擊與財務承受力使用附來源的人工覆核；財務承受力「高」代表緩衝較強。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>代號</th><th>股價／流動性壓力</th><th>營運衝擊</th><th>財務承受力</th></tr>
+          </thead>
+          <tbody><tr><td><button type="button" class="stock-link is-active" data-stock-target="stock-2022-10-12-1216" aria-controls="stock-2022-10-12-1216" aria-pressed="true">1216</button></td><td><span class="badge badge-low">低</span></td><td><div class="mini-factor"><span>高效能運算需求</span><span class="badge badge-low">低</span></div></td><td><div class="mini-factor"><span>利率敏感度</span><span class="badge badge-unknown">未知</span></div><div class="mini-factor"><span>現金緩衝</span><span class="badge badge-medium">中</span></div></td></tr><tr><td><button type="button" class="stock-link" data-stock-target="stock-2022-10-12-2330" aria-controls="stock-2022-10-12-2330" aria-pressed="false">2330</button></td><td><span class="badge badge-medium">中</span></td><td><div class="mini-factor"><span>AI 客戶實際砍單影響</span><span class="badge badge-unknown">未知</span></div><div class="mini-factor"><span>高效能運算需求</span><span class="badge badge-high">高</span></div></td><td><div class="mini-factor"><span>現金緩衝</span><span class="badge badge-high">高</span></div></td></tr></tbody>
+        </table>
+      </div>
+      
+      <div class="switch-row stock-tabs" aria-label="選擇觀察股">
+        <span class="switch-label">觀察股明細</span>
+        <button type="button" class="switch-button stock-tab" data-stock-target="stock-2022-10-12-1216" aria-controls="stock-2022-10-12-1216" aria-pressed="true">1216</button><button type="button" class="switch-button stock-tab" data-stock-target="stock-2022-10-12-2330" aria-controls="stock-2022-10-12-2330" aria-pressed="false">2330</button>
+      </div>
+      <div class="stock-panel" id="stock-2022-10-12-1216">
+      <div class="stock-detail-head">
+        <h3>1216</h3>
+        <span class="muted">個股觀察明細</span>
+        <span class="badge badge-low">股價／流動性壓力：低</span>
+      </div>
+      <div class="metric-grid metric-grid-3">
+        <div class="metric">
+          <span class="metric-label">情境變動</span>
+          <strong>-0.50%</strong>
+          <small>台股 -0.47%・費半 -0.03%</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">有效配對</span>
+          <strong>59 筆</strong>
+          <small>近 60 個台股交易日內</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">近 5 日成交額中位數</span>
+          <strong>NT$355,239,057</strong>
+          <small>為再前 20 日的 0.79 倍</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">近 20 日相對台股表現</span>
+          <strong>+10.42%</strong>
+          <small>盤前已知的最近 20 個台股交易日</small>
+        </div>
+      </div>
+      <p class="cutoff-line">個股行情截止：2022-10-11 收盤・證據截止：決策前已公告（日期人工覆核）</p>
+      <p class="fineprint">股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。</p>
+    <div class="axis-grid"><div class="axis-block"><h4>營運衝擊</h4>
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>高效能運算需求</strong>
+              <span class="badge badge-low">低</span>
+            </div>
+            <p>統一 2022 年第二季合併財報第 80 頁：營運部門以食糧、食品、超商及流通等為主，直接承受 AI 設備需求的程度評為低；原物料、利率及匯率風險仍須分開查證。</p>
+            <div class="evidence-meta">
+              公告 2022-08-10・距決策 63 天（期限 365 天）・<a href="https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=80" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        </div><div class="axis-block"><h4>財務承受力</h4>
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>利率敏感度</strong>
+              <span class="badge badge-unknown">未知</span>
+            </div>
+            <p>財報第 69 頁披露浮動借款利率上升 0.1 個百分點且其他條件不變時，2022 年上半年淨利估減新台幣約 2832 萬元；這是公司揭露的單一衝擊，尚未估計展期及信用利差同升的影響。</p>
+            <div class="evidence-meta">
+              公告 2022-08-10・距決策 63 天（期限 180 天）・<a href="https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=69" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>現金緩衝</strong>
+              <span class="badge badge-medium">中</span>
+            </div>
+            <p>財報第 6 至 7 頁及第 11 頁：期末現金及約當現金新台幣約 941 億元，上半年營業淨現金流約 232 億元，流動負債約 1997 億元；可作現金緩衝的初步判讀，仍須核對債務及款項到期別。</p>
+            <div class="evidence-meta">
+              公告 2022-08-10・距決策 63 天（期限 180 天）・<a href="https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=6" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        </div></div></div><div class="stock-panel" id="stock-2022-10-12-2330" hidden>
+      <div class="stock-detail-head">
+        <h3>2330</h3>
+        <span class="muted">個股觀察明細</span>
+        <span class="badge badge-medium">股價／流動性壓力：中</span>
+      </div>
+      <div class="metric-grid metric-grid-3">
+        <div class="metric">
+          <span class="metric-label">情境變動</span>
+          <strong>-4.50%</strong>
+          <small>台股 -3.91%・費半 -0.59%</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">有效配對</span>
+          <strong>59 筆</strong>
+          <small>近 60 個台股交易日內</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">近 5 日成交額中位數</span>
+          <strong>NT$18,225,995,343</strong>
+          <small>為再前 20 日的 1.31 倍</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">近 20 日相對台股表現</span>
+          <strong>-6.39%</strong>
+          <small>盤前已知的最近 20 個台股交易日</small>
+        </div>
+      </div>
+      <p class="cutoff-line">個股行情截止：2022-10-11 收盤・證據截止：決策前已公告（日期人工覆核）</p>
+      <p class="fineprint">股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。</p>
+    <div class="axis-grid"><div class="axis-block"><h4>營運衝擊</h4>
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>AI 客戶實際砍單影響</strong>
+              <span class="badge badge-unknown">未知</span>
+            </div>
+            <p>該期報告只提供平台營收，無法從這份證據確認特定 AI 客戶其後是否減單。</p>
+            <div class="evidence-meta">
+              公告 2022-07-14・距決策 90 天（期限 365 天）・<a href="https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>高效能運算需求</strong>
+              <span class="badge badge-high">高</span>
+            </div>
+            <p>台積電 2022 年第二季管理報告第 2 頁：HPC 占淨營收 43%；屬高程度運算需求曝險，HPC 包含非 AI 業務，不能以此數字推算 AI 專屬營收或單一客戶曝險。</p>
+            <div class="evidence-meta">
+              公告 2022-07-14・距決策 90 天（期限 365 天）・<a href="https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        </div><div class="axis-block"><h4>財務承受力</h4>
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>現金緩衝</strong>
+              <span class="badge badge-high">高</span>
+            </div>
+            <p>管理報告第 4 至 5 頁：依公司口徑期末淨現金儲備新台幣 5357.2 億元，單季營業現金流 3388.5 億元；此為期末現金緩衝的人工判讀，未模擬各期到期債務。</p>
+            <div class="evidence-meta">
+              公告 2022-07-14・距決策 90 天（期限 180 天）・<a href="https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=4" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        </div></div></div>
+    </section>
+    </section><section class="date-panel" id="date-2022-11-16" hidden>
+    <section class="panel market-card" aria-label="市場風險卡">
+      <div class="market-head">
+        <div>
+          <p class="section-kicker">市場風險卡</p>
+          <h2>2022-11-16 <span class="badge badge-recovery">修復</span></h2>
+          <p class="muted">決策時點：2022-11-16 08:30 CST・下次覆核：下一個台股交易日 08:30</p>
+        </div>
+        <div class="target-card tone-warn">
+          <span class="target-label">股票目標部位上限</span>
+          <strong class="target-value">50%</strong>
+          <span class="target-note">研究規則輸出，實際成交與未成交另計</span>
+        </div>
+      </div>
+      <div class="metric-grid">
+        <div class="metric">
+          <span class="metric-label">台股前收距近 60 日高點</span>
+          <strong>-4.79%</strong>
+          <small>前收 14,546.31・在 60 日均線下：否</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">費半最近可用收盤</span>
+          <strong>2022-11-15</strong>
+          <small>近五日 +12.27%</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">較前一台股決策新增的美股報酬</span>
+          <strong>+3.03%</strong>
+          <small>費半對原始訊號：未抬高當日壓力</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">對照規則</span>
+          <strong class="metric-text">只看台股：修復</strong>
+          <small>費半深跌規則：最高風險</small>
+        </div>
+      </div>
+      <div class="cutoff-grid">
+        <div class="cutoff">
+          <span>台股資料截止</span>
+          <strong>2022-11-15 收盤</strong>
+          <small>決策使用決策日前最後一個台股收盤</small>
+        </div>
+        <div class="cutoff">
+          <span>費半資料截止</span>
+          <strong>2022-11-15 收盤</strong>
+          <small>收盤 2022-11-15；可用時點：台北 2022-11-16 05:00 CST（來源時區 2022-11-15 16:00 EST）</small>
+        </div>
+        <div class="cutoff">
+          <span>市場快照</span>
+          <strong><code>b827cef3687b57e4</code></strong>
+          <small>快照範圍 2011-01-01 至 2023-12-31</small>
+        </div>
+      </div>
+      <p class="fineprint">市場狀態由台股及費半的固定規則重播。法人與信用因子尚未納入市場模型。 即使股票目標部位為 0%，仍保留觀察名單與個股風險。</p>
+    </section>
+    
+    <section class="panel" aria-label="個股風險因子卡">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">個股風險因子卡</p>
+          <h2>觀察名單</h2>
+        </div>
+        <p class="section-note">點選代號或下方觀察股按鈕可切換明細。個股評估供觀察，市場持股上限仍適用；跌後買價與復倉排序須另行重估。</p>
+      </div>
+      <p class="fineprint">股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度；分項是控制另一指數後的歷史關聯。營運衝擊與財務承受力使用附來源的人工覆核；財務承受力「高」代表緩衝較強。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>代號</th><th>股價／流動性壓力</th><th>營運衝擊</th><th>財務承受力</th></tr>
+          </thead>
+          <tbody><tr><td><button type="button" class="stock-link is-active" data-stock-target="stock-2022-11-16-1216" aria-controls="stock-2022-11-16-1216" aria-pressed="true">1216</button></td><td><span class="badge badge-low">低</span></td><td><div class="mini-factor"><span>高效能運算需求</span><span class="badge badge-low">低</span></div></td><td><div class="mini-factor"><span>利率敏感度</span><span class="badge badge-unknown">未知</span></div><div class="mini-factor"><span>現金緩衝</span><span class="badge badge-medium">中</span></div></td></tr><tr><td><button type="button" class="stock-link" data-stock-target="stock-2022-11-16-2330" aria-controls="stock-2022-11-16-2330" aria-pressed="false">2330</button></td><td><span class="badge badge-high">高</span></td><td><div class="mini-factor"><span>AI 客戶實際砍單影響</span><span class="badge badge-unknown">未知</span></div><div class="mini-factor"><span>高效能運算需求</span><span class="badge badge-high">高</span></div></td><td><div class="mini-factor"><span>現金緩衝</span><span class="badge badge-high">高</span></div></td></tr></tbody>
+        </table>
+      </div>
+      
+    <section class="recovery-card" aria-label="修復觀察">
+      <h3>修復觀察｜最近一次最高風險起日 2022-09-27</h3>
+      <p>以該次最高風險起日前一日收盤為基準，按已公布的日資料累算，截止決策日前收。股價反彈只代表價格修復；是否復倉仍須複核營運及壓力估值。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>代號</th><th class="num">至前收累計</th><th class="num">最低點相對起點</th><th class="num">從低點反彈</th><th class="num">同期相對台股</th></tr>
+          </thead>
+          <tbody><tr><td><strong>1216</strong></td><td class="num">+0.00%</td><td class="num">-2.88%</td><td class="num">+2.96%</td><td class="num">-5.29%</td></tr><tr><td><strong>2330</strong></td><td class="num">+7.50%</td><td class="num">-16.91%</td><td class="num">+29.38%</td><td class="num">+1.82%</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    
+      <div class="switch-row stock-tabs" aria-label="選擇觀察股">
+        <span class="switch-label">觀察股明細</span>
+        <button type="button" class="switch-button stock-tab" data-stock-target="stock-2022-11-16-1216" aria-controls="stock-2022-11-16-1216" aria-pressed="true">1216</button><button type="button" class="switch-button stock-tab" data-stock-target="stock-2022-11-16-2330" aria-controls="stock-2022-11-16-2330" aria-pressed="false">2330</button>
+      </div>
+      <div class="stock-panel" id="stock-2022-11-16-1216">
+      <div class="stock-detail-head">
+        <h3>1216</h3>
+        <span class="muted">個股觀察明細</span>
+        <span class="badge badge-low">股價／流動性壓力：低</span>
+      </div>
+      <div class="metric-grid metric-grid-3">
+        <div class="metric">
+          <span class="metric-label">情境變動</span>
+          <strong>-0.28%</strong>
+          <small>台股 +0.04%・費半 -0.32%</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">有效配對</span>
+          <strong>59 筆</strong>
+          <small>近 60 個台股交易日內</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">近 5 日成交額中位數</span>
+          <strong>NT$575,580,133</strong>
+          <small>為再前 20 日的 1.34 倍</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">近 20 日相對台股表現</span>
+          <strong>-8.81%</strong>
+          <small>盤前已知的最近 20 個台股交易日</small>
+        </div>
+      </div>
+      <p class="cutoff-line">個股行情截止：2022-11-15 收盤・證據截止：決策前已公告（日期人工覆核）</p>
+      <p class="fineprint">股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。</p>
+    <div class="axis-grid"><div class="axis-block"><h4>營運衝擊</h4>
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>高效能運算需求</strong>
+              <span class="badge badge-low">低</span>
+            </div>
+            <p>統一 2022 年第二季合併財報第 80 頁：營運部門以食糧、食品、超商及流通等為主，直接承受 AI 設備需求的程度評為低；原物料、利率及匯率風險仍須分開查證。</p>
+            <div class="evidence-meta">
+              公告 2022-08-10・距決策 98 天（期限 365 天）・<a href="https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=80" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        </div><div class="axis-block"><h4>財務承受力</h4>
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>利率敏感度</strong>
+              <span class="badge badge-unknown">未知</span>
+            </div>
+            <p>財報第 69 頁披露浮動借款利率上升 0.1 個百分點且其他條件不變時，2022 年上半年淨利估減新台幣約 2832 萬元；這是公司揭露的單一衝擊，尚未估計展期及信用利差同升的影響。</p>
+            <div class="evidence-meta">
+              公告 2022-08-10・距決策 98 天（期限 180 天）・<a href="https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=69" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>現金緩衝</strong>
+              <span class="badge badge-medium">中</span>
+            </div>
+            <p>財報第 6 至 7 頁及第 11 頁：期末現金及約當現金新台幣約 941 億元，上半年營業淨現金流約 232 億元，流動負債約 1997 億元；可作現金緩衝的初步判讀，仍須核對債務及款項到期別。</p>
+            <div class="evidence-meta">
+              公告 2022-08-10・距決策 98 天（期限 180 天）・<a href="https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=6" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        </div></div>
+        <div class="recovery-mini">
+          <h4>價格修復觀察</h4>
+          <div class="metric-grid metric-grid-3">
+            <div class="metric"><span class="metric-label">至前收累計</span><strong>+0.00%</strong></div>
+            <div class="metric"><span class="metric-label">最低點相對起點</span><strong>-2.88%</strong></div>
+            <div class="metric"><span class="metric-label">從低點反彈</span><strong>+2.96%</strong></div>
+            <div class="metric"><span class="metric-label">同期相對台股</span><strong>-5.29%</strong></div>
+          </div>
+        </div>
+        </div><div class="stock-panel" id="stock-2022-11-16-2330" hidden>
+      <div class="stock-detail-head">
+        <h3>2330</h3>
+        <span class="muted">個股觀察明細</span>
+        <span class="badge badge-high">股價／流動性壓力：高</span>
+      </div>
+      <div class="metric-grid metric-grid-3">
+        <div class="metric">
+          <span class="metric-label">情境變動</span>
+          <strong>-5.26%</strong>
+          <small>台股 -4.86%・費半 -0.40%</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">有效配對</span>
+          <strong>59 筆</strong>
+          <small>近 60 個台股交易日內</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">近 5 日成交額中位數</span>
+          <strong>NT$28,257,175,788</strong>
+          <small>為再前 20 日的 1.65 倍</small>
+        </div>
+        <div class="metric">
+          <span class="metric-label">近 20 日相對台股表現</span>
+          <strong>+6.41%</strong>
+          <small>盤前已知的最近 20 個台股交易日</small>
+        </div>
+      </div>
+      <p class="cutoff-line">個股行情截止：2022-11-15 收盤・證據截止：決策前已公告（日期人工覆核）</p>
+      <p class="fineprint">股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。</p>
+    <div class="axis-grid"><div class="axis-block"><h4>營運衝擊</h4>
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>AI 客戶實際砍單影響</strong>
+              <span class="badge badge-unknown">未知</span>
+            </div>
+            <p>該期報告只提供平台營收，無法從這份證據確認特定 AI 客戶其後是否減單。</p>
+            <div class="evidence-meta">
+              公告 2022-07-14・距決策 125 天（期限 365 天）・<a href="https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>高效能運算需求</strong>
+              <span class="badge badge-high">高</span>
+            </div>
+            <p>台積電 2022 年第二季管理報告第 2 頁：HPC 占淨營收 43%；屬高程度運算需求曝險，HPC 包含非 AI 業務，不能以此數字推算 AI 專屬營收或單一客戶曝險。</p>
+            <div class="evidence-meta">
+              公告 2022-07-14・距決策 125 天（期限 365 天）・<a href="https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        </div><div class="axis-block"><h4>財務承受力</h4>
+          <article class="evidence-item">
+            <div class="evidence-head">
+              <strong>現金緩衝</strong>
+              <span class="badge badge-high">高</span>
+            </div>
+            <p>管理報告第 4 至 5 頁：依公司口徑期末淨現金儲備新台幣 5357.2 億元，單季營業現金流 3388.5 億元；此為期末現金緩衝的人工判讀，未模擬各期到期債務。</p>
+            <div class="evidence-meta">
+              公告 2022-07-14・距決策 125 天（期限 180 天）・<a href="https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=4" target="_blank" rel="noopener noreferrer">查看來源文件</a>
+            </div>
+          </article>
+        </div></div>
+        <div class="recovery-mini">
+          <h4>價格修復觀察</h4>
+          <div class="metric-grid metric-grid-3">
+            <div class="metric"><span class="metric-label">至前收累計</span><strong>+7.50%</strong></div>
+            <div class="metric"><span class="metric-label">最低點相對起點</span><strong>-16.91%</strong></div>
+            <div class="metric"><span class="metric-label">從低點反彈</span><strong>+29.38%</strong></div>
+            <div class="metric"><span class="metric-label">同期相對台股</span><strong>+1.82%</strong></div>
+          </div>
+        </div>
+        </div>
+    </section>
+    </section>
+    </div>
+    
+    <section class="panel" id="provenance" aria-label="資料與版本">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">資料與版本</p>
+          <h2>來源、快照與資料截止</h2>
+        </div>
+        <p class="section-note">同一快照與參數重跑應得到相同頁面內容；快照擷取時間與來源雜湊保留下方。</p>
+      </div>
+      <div class="provenance-grid">
+        <div>
+          <span>市場快照</span>
+          <code title="b827cef3687b57e4e0ecf130a47ef51bdc64b3c91f495bcff10b1d8f88e27f1d">b827cef3687b57e4…</code>
+          <small>覆蓋 2011-01-01 至 2023-12-31；證交所抽樣核對月份：2020-03、2022-10（共 6 個表×月核對）</small>
+        </div>
+        <div>
+          <span>個股快照</span>
+          <code title="852fdc0e2f68b86ee5a32a14b238ac445883ba4681a472227b044ad97aee6218">852fdc0e2f68b86e…</code>
+          <small>覆蓋 2022-04-01 至 2022-12-30</small>
+        </div>
+        <div>
+          <span>覆核證據</span>
+          <small>examples/company-evidence-2022.csv（6 筆，SHA-256 <code class="hash">57812a4e9c68f1077218d3094bff9bd2c23cd3cb35c4dd56757a971e5f351bfe</code>）</small>
+        </div>
+        <div>
+          <span>展示版程式雜湊</span>
+          <code class="hash" title="f398da93267b7760ba35ff467ef270677f5d6cf52412b8135812dfc6701fd05f">f398da93267b7760…</code>
+          <small>市場快照建立時程式：<code title="4956dc46807880ef172102085b6727561830aa0512db1dd4d9e658a9bc527067">4956dc46807880ef…</code></small>
+        </div>
+        <div>
+          <span>個股快照建立時程式</span>
+          <code class="hash" title="cc8da3a28fdbab0eb420bb18a9f1c65d9af35ebda57890a3f30517eb77cafd32">cc8da3a28fdbab0e…</code>
+          <small>證據按公告日與可得性規則回放，日期精度見個股明細。</small>
+        </div>
+        <div>
+          <span>本頁性質</span>
+          <strong>固定快照重播</strong>
+          <small>無即時報價、無每日更新、無交易下單。</small>
+        </div>
+      </div>
+      
+        <details>
+          <summary>個股快照覆蓋（2 檔）</summary>
+          <div class="table-wrap">
+            <table class="source-table">
+              <thead><tr><th>代號</th><th>首日</th><th>末日</th><th class="num">成交日</th><th class="num">可估報酬日</th></tr></thead>
+              <tbody><tr><td><strong>1216</strong></td><td>2022-04-01</td><td>2022-12-30</td><td class="num">190</td><td class="num">189</td></tr><tr><td><strong>2330</strong></td><td>2022-04-01</td><td>2022-12-30</td><td class="num">190</td><td class="num">189</td></tr></tbody>
+            </table>
+          </div>
+        </details>
+        
+      <details>
+        <summary>市場快照來源（13 筆）</summary>
+        
+      <div class="table-wrap">
+        <table class="source-table">
+          <thead><tr><th>來源</th><th>網址</th><th>擷取時間</th><th>SHA-256</th></tr></thead>
+          <tbody><tr><td><code>audit_2020-03_etf</code></td><td class="url"><a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20200301&amp;response=json&amp;stockNo=0050" target="_blank" rel="noopener noreferrer">https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20200301&amp;response=json&amp;stockNo=0050</a></td><td>2026-12-06T11:25:02.728473+08:00</td><td><code class="hash" title="fe466d05858497eeba73378a4db30696ded22aefd22edfb24708dd78b71ff9be">fe466d05858497ee…</code></td></tr><tr><td><code>audit_2020-03_taiex</code></td><td class="url"><a href="https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20200301&amp;response=json" target="_blank" rel="noopener noreferrer">https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20200301&amp;response=json</a></td><td>2026-12-06T11:25:02.784710+08:00</td><td><code class="hash" title="91ca924479c4e83bd8ce2a7a458203d4e2d64f2abed430f87aab262607a7da77">91ca924479c4e83b…</code></td></tr><tr><td><code>audit_2020-03_taiex_total_return</code></td><td class="url"><a href="https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20200301&amp;response=json" target="_blank" rel="noopener noreferrer">https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20200301&amp;response=json</a></td><td>2026-12-06T11:25:02.675364+08:00</td><td><code class="hash" title="d3b849d65a451a8d2c504dbbbb6c8e50631ac8d71d12a8a505a241af1d4292c3">d3b849d65a451a8d…</code></td></tr><tr><td><code>audit_2022-10_etf</code></td><td class="url"><a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20221001&amp;response=json&amp;stockNo=0050" target="_blank" rel="noopener noreferrer">https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20221001&amp;response=json&amp;stockNo=0050</a></td><td>2026-12-06T11:25:02.919453+08:00</td><td><code class="hash" title="91b09a096b05428f8425ca163377e2621f7391976eaa64629702c872e2128812">91b09a096b05428f…</code></td></tr><tr><td><code>audit_2022-10_taiex</code></td><td class="url"><a href="https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20221001&amp;response=json" target="_blank" rel="noopener noreferrer">https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20221001&amp;response=json</a></td><td>2026-12-06T11:25:03.136223+08:00</td><td><code class="hash" title="9e5a2dc989784cd3dcaf8cbe8fd1e3dca0ae03eec609a3cc3c2ce63f5aa737c5">9e5a2dc989784cd3…</code></td></tr><tr><td><code>audit_2022-10_taiex_total_return</code></td><td class="url"><a href="https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20221001&amp;response=json" target="_blank" rel="noopener noreferrer">https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20221001&amp;response=json</a></td><td>2026-12-06T11:25:02.855451+08:00</td><td><code class="hash" title="3581efd7da1159999cb272cf82a4e140d98815afe79258b1337d9b74e60bc153">3581efd7da115999…</code></td></tr><tr><td><code>dividend_dates</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&amp;data_id=0050&amp;start_date=2011-01-01&amp;end_date=2023-12-31" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&amp;data_id=0050&amp;start_date=2011-01-01&amp;end_date=2023-12-31</a></td><td>2026-12-06T11:25:02.452980+08:00</td><td><code class="hash" title="aea4ddde7edba1088b555b0dc67befadf8747750921d05f1a0a47e415fb715e3">aea4ddde7edba108…</code></td></tr><tr><td><code>dividends</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividend&amp;data_id=0050&amp;start_date=2011-01-01&amp;end_date=2023-12-31" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividend&amp;data_id=0050&amp;start_date=2011-01-01&amp;end_date=2023-12-31</a></td><td>2026-12-06T11:25:02.232631+08:00</td><td><code class="hash" title="83adfe9d9421c63abe44e84f1d14602e513d1e952f3df25f02932fa4d715a2a8">83adfe9d9421c63a…</code></td></tr><tr><td><code>etf</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&amp;data_id=0050&amp;start_date=2011-01-01&amp;end_date=2023-12-31" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&amp;data_id=0050&amp;start_date=2011-01-01&amp;end_date=2023-12-31</a></td><td>2026-12-06T11:25:02.482506+08:00</td><td><code class="hash" title="f9936d680f71f5a60c1c1304716299a6a672484505db8dac231a669e85c9a37a">f9936d680f71f5a6…</code></td></tr><tr><td><code>sox</code></td><td class="url"><a href="https://api.nasdaq.com/api/quote/SOX/historical?assetclass=index&amp;fromdate=2011-01-01&amp;todate=2023-12-31&amp;limit=5000" target="_blank" rel="noopener noreferrer">https://api.nasdaq.com/api/quote/SOX/historical?assetclass=index&amp;fromdate=2011-01-01&amp;todate=2023-12-31&amp;limit=5000</a></td><td>2026-12-06T11:25:03.329981+08:00</td><td><code class="hash" title="5a4a018e74e41f13e64c1e24a990ff3783df1c794e7936f03dcb81c114ec2c66">5a4a018e74e41f13…</code></td></tr><tr><td><code>splits</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&amp;data_id=0050&amp;start_date=2011-01-01&amp;end_date=2023-12-31" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&amp;data_id=0050&amp;start_date=2011-01-01&amp;end_date=2023-12-31</a></td><td>2026-12-06T11:25:02.556113+08:00</td><td><code class="hash" title="bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72">bd3deae97b9bbf54…</code></td></tr><tr><td><code>taiex</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&amp;data_id=TAIEX&amp;start_date=2011-01-01&amp;end_date=2023-12-31" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&amp;data_id=TAIEX&amp;start_date=2011-01-01&amp;end_date=2023-12-31</a></td><td>2026-12-06T11:25:02.494693+08:00</td><td><code class="hash" title="903e8537ca1f6995b146894f363a255e552aa1d08fe0447cb68cfcb2751366b9">903e8537ca1f6995…</code></td></tr><tr><td><code>taiex_total_return</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&amp;data_id=TAIEX&amp;start_date=2011-01-01&amp;end_date=2023-12-31" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&amp;data_id=TAIEX&amp;start_date=2011-01-01&amp;end_date=2023-12-31</a></td><td>2026-12-06T11:25:02.330277+08:00</td><td><code class="hash" title="8a7aca61a0389ce0c0bec64677507b8c2d2fc2c22e3abe2096f107c54bce423d">8a7aca61a0389ce0…</code></td></tr></tbody>
+        </table>
+      </div>
+    
+      </details>
+      <details>
+        <summary>個股快照來源（8 筆）</summary>
+        
+      <div class="table-wrap">
+        <table class="source-table">
+          <thead><tr><th>來源</th><th>網址</th><th>擷取時間</th><th>SHA-256</th></tr></thead>
+          <tbody><tr><td><code>raw/1216-dividends.json</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&amp;data_id=1216&amp;start_date=2022-04-01&amp;end_date=2022-12-30" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&amp;data_id=1216&amp;start_date=2022-04-01&amp;end_date=2022-12-30</a></td><td>2026-12-06T11:36:22.899136+08:00</td><td><code class="hash" title="3040431eb0e8245605221fb0e23b736c5d9c2b7b67aca863ada3fe77fedb360c">3040431eb0e82456…</code></td></tr><tr><td><code>raw/1216-prices.json</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&amp;data_id=1216&amp;start_date=2022-04-01&amp;end_date=2022-12-30" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&amp;data_id=1216&amp;start_date=2022-04-01&amp;end_date=2022-12-30</a></td><td>2026-12-06T11:36:22.590748+08:00</td><td><code class="hash" title="e31fcf0470ded9c40b759113f4e7746ea127400e948f711f71d852238991e023">e31fcf0470ded9c4…</code></td></tr><tr><td><code>raw/1216-reductions.json</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&amp;data_id=1216&amp;start_date=2022-04-01&amp;end_date=2022-12-30" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&amp;data_id=1216&amp;start_date=2022-04-01&amp;end_date=2022-12-30</a></td><td>2026-12-06T11:36:23.308584+08:00</td><td><code class="hash" title="bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72">bd3deae97b9bbf54…</code></td></tr><tr><td><code>raw/1216-splits.json</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&amp;data_id=1216&amp;start_date=2022-04-01&amp;end_date=2022-12-30" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&amp;data_id=1216&amp;start_date=2022-04-01&amp;end_date=2022-12-30</a></td><td>2026-12-06T11:36:23.106019+08:00</td><td><code class="hash" title="bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72">bd3deae97b9bbf54…</code></td></tr><tr><td><code>raw/2330-dividends.json</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&amp;data_id=2330&amp;start_date=2022-04-01&amp;end_date=2022-12-30" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&amp;data_id=2330&amp;start_date=2022-04-01&amp;end_date=2022-12-30</a></td><td>2026-12-06T11:36:23.729642+08:00</td><td><code class="hash" title="d10bffa11dfecb417f6414850b7895b5020dc4c8e69982dd5d317bc32883d8c7">d10bffa11dfecb41…</code></td></tr><tr><td><code>raw/2330-prices.json</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&amp;data_id=2330&amp;start_date=2022-04-01&amp;end_date=2022-12-30" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&amp;data_id=2330&amp;start_date=2022-04-01&amp;end_date=2022-12-30</a></td><td>2026-12-06T11:36:23.553419+08:00</td><td><code class="hash" title="55e61f026d4d539443139107aeeb2c293207081ac03eb55ed71114845238aa5f">55e61f026d4d5394…</code></td></tr><tr><td><code>raw/2330-reductions.json</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&amp;data_id=2330&amp;start_date=2022-04-01&amp;end_date=2022-12-30" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&amp;data_id=2330&amp;start_date=2022-04-01&amp;end_date=2022-12-30</a></td><td>2026-12-06T11:36:24.081788+08:00</td><td><code class="hash" title="bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72">bd3deae97b9bbf54…</code></td></tr><tr><td><code>raw/2330-splits.json</code></td><td class="url"><a href="https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&amp;data_id=2330&amp;start_date=2022-04-01&amp;end_date=2022-12-30" target="_blank" rel="noopener noreferrer">https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&amp;data_id=2330&amp;start_date=2022-04-01&amp;end_date=2022-12-30</a></td><td>2026-12-06T11:36:23.913649+08:00</td><td><code class="hash" title="bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72">bd3deae97b9bbf54…</code></td></tr></tbody>
+        </table>
+      </div>
+    
+      </details>
+      <details>
+        <summary>展示版界線與已知限制</summary>
+        <ul class="limitations-list"><li>展示版只重播既有歷史快照，不自動更新資料，也不寫入前瞻帳本。</li><li>市場狀態由台股及費半的固定規則重播；法人與信用因子尚未納入市場模型。</li><li>個股評估供觀察，市場持股上限仍適用；跌後買價與復倉排序須另行重估。</li><li>股價情境為固定敏感度試算，不是當日跌幅或崩盤機率預測；營運衝擊與財務承受力使用附來源的人工覆核，逾期列未知。</li><li>修復期只顯示價格修復觀察；股價反彈不代表可復倉，未產出估值價帶或買進排名。</li><li>快照為日後整理之歷史資料，擷取時間與來源雜湊列於下方；非 2022 年盤前即時封存，供應商後續修訂與完整歷史版本限制見 README 與資料需求。</li><li>2024–2025 保留期未開啟；本頁不包含正式選股、估值或復倉回測結論。</li></ul>
+      </details>
+      <p class="fineprint">同目錄另存 display.json（頁面資料）與 manifest.json（檔案雜湊）。</p>
+    </section>
+    
+  </main>
+  <footer>台股盤前研究展示版・固定快照重播・2024–2025 保留期未開啟</footer>
+  <script type="application/json" id="display-data">{
+  "schema": 1,
+  "scope": "展示版：既有快照的市場風險卡與個股觀察卡；非每日自動更新、非選股排名、非估值、非交易建議",
+  "provenance": {
+    "market_snapshot_sha256": "b827cef3687b57e4e0ecf130a47ef51bdc64b3c91f495bcff10b1d8f88e27f1d",
+    "market_coverage": {
+      "start": "2011-01-01",
+      "end": "2023-12-31"
+    },
+    "market_code_sha256": "4956dc46807880ef172102085b6727561830aa0512db1dd4d9e658a9bc527067",
+    "market_sources": [
+      {
+        "name": "audit_2020-03_etf",
+        "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20200301&response=json&stockNo=0050",
+        "fetched_at": "2026-12-06T11:25:02.728473+08:00",
+        "sha256": "fe466d05858497eeba73378a4db30696ded22aefd22edfb24708dd78b71ff9be",
+        "file": "raw/audit_2020-03_etf.json"
+      },
+      {
+        "name": "audit_2020-03_taiex",
+        "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20200301&response=json",
+        "fetched_at": "2026-12-06T11:25:02.784710+08:00",
+        "sha256": "91ca924479c4e83bd8ce2a7a458203d4e2d64f2abed430f87aab262607a7da77",
+        "file": "raw/audit_2020-03_taiex.json"
+      },
+      {
+        "name": "audit_2020-03_taiex_total_return",
+        "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20200301&response=json",
+        "fetched_at": "2026-12-06T11:25:02.675364+08:00",
+        "sha256": "d3b849d65a451a8d2c504dbbbb6c8e50631ac8d71d12a8a505a241af1d4292c3",
+        "file": "raw/audit_2020-03_taiex_total_return.json"
+      },
+      {
+        "name": "audit_2022-10_etf",
+        "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20221001&response=json&stockNo=0050",
+        "fetched_at": "2026-12-06T11:25:02.919453+08:00",
+        "sha256": "91b09a096b05428f8425ca163377e2621f7391976eaa64629702c872e2128812",
+        "file": "raw/audit_2022-10_etf.json"
+      },
+      {
+        "name": "audit_2022-10_taiex",
+        "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20221001&response=json",
+        "fetched_at": "2026-12-06T11:25:03.136223+08:00",
+        "sha256": "9e5a2dc989784cd3dcaf8cbe8fd1e3dca0ae03eec609a3cc3c2ce63f5aa737c5",
+        "file": "raw/audit_2022-10_taiex.json"
+      },
+      {
+        "name": "audit_2022-10_taiex_total_return",
+        "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20221001&response=json",
+        "fetched_at": "2026-12-06T11:25:02.855451+08:00",
+        "sha256": "3581efd7da1159999cb272cf82a4e140d98815afe79258b1337d9b74e60bc153",
+        "file": "raw/audit_2022-10_taiex_total_return.json"
+      },
+      {
+        "name": "dividend_dates",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.452980+08:00",
+        "sha256": "aea4ddde7edba1088b555b0dc67befadf8747750921d05f1a0a47e415fb715e3",
+        "file": "raw/dividend_dates.json"
+      },
+      {
+        "name": "dividends",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividend&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.232631+08:00",
+        "sha256": "83adfe9d9421c63abe44e84f1d14602e513d1e952f3df25f02932fa4d715a2a8",
+        "file": "raw/dividends.json"
+      },
+      {
+        "name": "etf",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.482506+08:00",
+        "sha256": "f9936d680f71f5a60c1c1304716299a6a672484505db8dac231a669e85c9a37a",
+        "file": "raw/etf.json"
+      },
+      {
+        "name": "sox",
+        "url": "https://api.nasdaq.com/api/quote/SOX/historical?assetclass=index&fromdate=2011-01-01&todate=2023-12-31&limit=5000",
+        "fetched_at": "2026-12-06T11:25:03.329981+08:00",
+        "sha256": "5a4a018e74e41f13e64c1e24a990ff3783df1c794e7936f03dcb81c114ec2c66",
+        "file": "raw/sox.json"
+      },
+      {
+        "name": "splits",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.556113+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": "raw/splits.json"
+      },
+      {
+        "name": "taiex",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.494693+08:00",
+        "sha256": "903e8537ca1f6995b146894f363a255e552aa1d08fe0447cb68cfcb2751366b9",
+        "file": "raw/taiex.json"
+      },
+      {
+        "name": "taiex_total_return",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.330277+08:00",
+        "sha256": "8a7aca61a0389ce0c0bec64677507b8c2d2fc2c22e3abe2096f107c54bce423d",
+        "file": "raw/taiex_total_return.json"
+      }
+    ],
+    "twse_audit": [
+      {
+        "month": "2020-03",
+        "table": "taiex",
+        "matched_days": 22
+      },
+      {
+        "month": "2020-03",
+        "table": "taiex_total_return",
+        "matched_days": 22
+      },
+      {
+        "month": "2020-03",
+        "table": "etf",
+        "matched_days": 22
+      },
+      {
+        "month": "2022-10",
+        "table": "taiex",
+        "matched_days": 20
+      },
+      {
+        "month": "2022-10",
+        "table": "taiex_total_return",
+        "matched_days": 20
+      },
+      {
+        "month": "2022-10",
+        "table": "etf",
+        "matched_days": 20
+      }
+    ],
+    "company_snapshot_sha256": "852fdc0e2f68b86ee5a32a14b238ac445883ba4681a472227b044ad97aee6218",
+    "company_coverage": {
+      "start": "2022-04-01",
+      "end": "2022-12-30",
+      "codes": {
+        "1216": {
+          "first": "2022-04-01",
+          "last": "2022-12-30",
+          "trades": 190,
+          "returns": 189
+        },
+        "2330": {
+          "first": "2022-04-01",
+          "last": "2022-12-30",
+          "trades": 190,
+          "returns": 189
+        }
+      }
+    },
+    "company_code_sha256": "cc8da3a28fdbab0eb420bb18a9f1c65d9af35ebda57890a3f30517eb77cafd32",
+    "company_sources": [
+      {
+        "name": "raw/1216-dividends.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&data_id=1216&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:22.899136+08:00",
+        "sha256": "3040431eb0e8245605221fb0e23b736c5d9c2b7b67aca863ada3fe77fedb360c",
+        "file": null
+      },
+      {
+        "name": "raw/1216-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=1216&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:22.590748+08:00",
+        "sha256": "e31fcf0470ded9c40b759113f4e7746ea127400e948f711f71d852238991e023",
+        "file": null
+      },
+      {
+        "name": "raw/1216-reductions.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&data_id=1216&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.308584+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": null
+      },
+      {
+        "name": "raw/1216-splits.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&data_id=1216&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.106019+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": null
+      },
+      {
+        "name": "raw/2330-dividends.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&data_id=2330&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.729642+08:00",
+        "sha256": "d10bffa11dfecb417f6414850b7895b5020dc4c8e69982dd5d317bc32883d8c7",
+        "file": null
+      },
+      {
+        "name": "raw/2330-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=2330&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.553419+08:00",
+        "sha256": "55e61f026d4d539443139107aeeb2c293207081ac03eb55ed71114845238aa5f",
+        "file": null
+      },
+      {
+        "name": "raw/2330-reductions.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&data_id=2330&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:24.081788+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": null
+      },
+      {
+        "name": "raw/2330-splits.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&data_id=2330&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.913649+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": null
+      }
+    ],
+    "evidence": {
+      "path": "examples/company-evidence-2022.csv",
+      "sha256": "57812a4e9c68f1077218d3094bff9bd2c23cd3cb35c4dd56757a971e5f351bfe",
+      "records": 6
+    },
+    "code_sha256": "f398da93267b7760ba35ff467ef270677f5d6cf52412b8135812dfc6701fd05f",
+    "inputs": {
+      "market_snapshot": "data/market-2011-2023",
+      "company_snapshot": "data/companies-2022",
+      "evidence": "examples/company-evidence-2022.csv"
+    },
+    "limitations": [
+      "展示版只重播既有歷史快照，不自動更新資料，也不寫入前瞻帳本。",
+      "市場狀態由台股及費半的固定規則重播；法人與信用因子尚未納入市場模型。",
+      "個股評估供觀察，市場持股上限仍適用；跌後買價與復倉排序須另行重估。",
+      "股價情境為固定敏感度試算，不是當日跌幅或崩盤機率預測；營運衝擊與財務承受力使用附來源的人工覆核，逾期列未知。",
+      "修復期只顯示價格修復觀察；股價反彈不代表可復倉，未產出估值價帶或買進排名。",
+      "快照為日後整理之歷史資料，擷取時間與來源雜湊列於下方；非 2022 年盤前即時封存，供應商後續修訂與完整歷史版本限制見 README 與資料需求。",
+      "2024–2025 保留期未開啟；本頁不包含正式選股、估值或復倉回測結論。"
+    ]
+  },
+  "dates": [
+    {
+      "date": "2022-10-12",
+      "market": {
+        "day": "2022-10-12",
+        "decision_at": "2022-10-12T08:30:00+08:00",
+        "decision_at_label": "2022-10-12 08:30 CST",
+        "state": "最高風險",
+        "local_state": "最高風險",
+        "google_state": "最高風險",
+        "target_exposure": 0.0,
+        "target_label": "0%",
+        "target_note": "可建議暫時清倉，實際成交另計",
+        "target_tone": "danger",
+        "decision_summary": "股票目標部位 0%（可建議暫時清倉，實際成交另計）",
+        "sox_contribution": "未抬高當日壓力",
+        "next_review": "下一個台股交易日 08:30",
+        "taiex": {
+          "previous_session": "2022-10-11",
+          "previous_close": 13106.03,
+          "drawdown_60d": -0.15256070790051368,
+          "below_ma60": true,
+          "cutoff_label": "2022-10-11 收盤"
+        },
+        "sox": {
+          "fresh": true,
+          "close_day": "2022-10-11",
+          "available_at": "2022-10-11T20:00:00+00:00",
+          "available_at_label_taipei": "2022-10-12 04:00 CST",
+          "available_at_label_source": "2022-10-11 16:00 EDT",
+          "five_day_return": -0.11264304370607703,
+          "new_return": -0.02498527692564645,
+          "cutoff_label": "2022-10-11 收盤"
+        },
+        "model_note": "市場狀態由台股及費半的固定規則重播。法人與信用因子尚未納入市場模型。",
+        "snapshot_short": "b827cef3687b57e4",
+        "snapshot_coverage": "快照範圍 2011-01-01 至 2023-12-31"
+      },
+      "stocks": [
+        {
+          "code": "1216",
+          "price": {
+            "rating": "低",
+            "shock_return": -0.0049526005170633615,
+            "market_impact": -0.0046734312102528755,
+            "sox_impact": -0.00027916930681048615,
+            "pairs": 59,
+            "turnover_5d": 355239057,
+            "liquidity_ratio": 0.7927791442329015,
+            "relative_return_20d": 0.10423470827789161,
+            "cutoff_label": "2022-10-11 收盤",
+            "scenario": {
+              "market": -0.03,
+              "sox": -0.05
+            },
+            "method_note": "股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。"
+          },
+          "evidence": {
+            "axes": [
+              {
+                "axis": "營運衝擊",
+                "items": [
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "高效能運算需求",
+                    "published_on": "2022-08-10",
+                    "age_days": 63,
+                    "expires_after_days": 365,
+                    "rating": "低",
+                    "rating_short": "低",
+                    "reviewed_rating": "低",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=80",
+                    "note": "統一 2022 年第二季合併財報第 80 頁：營運部門以食糧、食品、超商及流通等為主，直接承受 AI 設備需求的程度評為低；原物料、利率及匯率風險仍須分開查證。"
+                  }
+                ],
+                "missing": false,
+                "summary": "低"
+              },
+              {
+                "axis": "財務承受力",
+                "items": [
+                  {
+                    "axis": "財務承受力",
+                    "factor": "利率敏感度",
+                    "published_on": "2022-08-10",
+                    "age_days": 63,
+                    "expires_after_days": 180,
+                    "rating": "未知",
+                    "rating_short": "未知",
+                    "reviewed_rating": "未知",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=69",
+                    "note": "財報第 69 頁披露浮動借款利率上升 0.1 個百分點且其他條件不變時，2022 年上半年淨利估減新台幣約 2832 萬元；這是公司揭露的單一衝擊，尚未估計展期及信用利差同升的影響。"
+                  },
+                  {
+                    "axis": "財務承受力",
+                    "factor": "現金緩衝",
+                    "published_on": "2022-08-10",
+                    "age_days": 63,
+                    "expires_after_days": 180,
+                    "rating": "中",
+                    "rating_short": "中",
+                    "reviewed_rating": "中",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=6",
+                    "note": "財報第 6 至 7 頁及第 11 頁：期末現金及約當現金新台幣約 941 億元，上半年營業淨現金流約 232 億元，流動負債約 1997 億元；可作現金緩衝的初步判讀，仍須核對債務及款項到期別。"
+                  }
+                ],
+                "missing": false,
+                "summary": "未知／中"
+              }
+            ]
+          },
+          "recovery": null
+        },
+        {
+          "code": "2330",
+          "price": {
+            "rating": "中",
+            "shock_return": -0.0450462076233807,
+            "market_impact": -0.03910625386828703,
+            "sox_impact": -0.005939953755093663,
+            "pairs": 59,
+            "turnover_5d": 18225995343,
+            "liquidity_ratio": 1.3115552754985265,
+            "relative_return_20d": -0.06394195862250518,
+            "cutoff_label": "2022-10-11 收盤",
+            "scenario": {
+              "market": -0.03,
+              "sox": -0.05
+            },
+            "method_note": "股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。"
+          },
+          "evidence": {
+            "axes": [
+              {
+                "axis": "營運衝擊",
+                "items": [
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "AI 客戶實際砍單影響",
+                    "published_on": "2022-07-14",
+                    "age_days": 90,
+                    "expires_after_days": 365,
+                    "rating": "未知",
+                    "rating_short": "未知",
+                    "reviewed_rating": "未知",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2",
+                    "note": "該期報告只提供平台營收，無法從這份證據確認特定 AI 客戶其後是否減單。"
+                  },
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "高效能運算需求",
+                    "published_on": "2022-07-14",
+                    "age_days": 90,
+                    "expires_after_days": 365,
+                    "rating": "高",
+                    "rating_short": "高",
+                    "reviewed_rating": "高",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2",
+                    "note": "台積電 2022 年第二季管理報告第 2 頁：HPC 占淨營收 43%；屬高程度運算需求曝險，HPC 包含非 AI 業務，不能以此數字推算 AI 專屬營收或單一客戶曝險。"
+                  }
+                ],
+                "missing": false,
+                "summary": "未知／高"
+              },
+              {
+                "axis": "財務承受力",
+                "items": [
+                  {
+                    "axis": "財務承受力",
+                    "factor": "現金緩衝",
+                    "published_on": "2022-07-14",
+                    "age_days": 90,
+                    "expires_after_days": 180,
+                    "rating": "高",
+                    "rating_short": "高",
+                    "reviewed_rating": "高",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=4",
+                    "note": "管理報告第 4 至 5 頁：依公司口徑期末淨現金儲備新台幣 5357.2 億元，單季營業現金流 3388.5 億元；此為期末現金緩衝的人工判讀，未模擬各期到期債務。"
+                  }
+                ],
+                "missing": false,
+                "summary": "高"
+              }
+            ]
+          },
+          "recovery": null
+        }
+      ],
+      "recovery": {
+        "active": false,
+        "stress_entry": null,
+        "note": "",
+        "rows": []
+      }
+    },
+    {
+      "date": "2022-11-16",
+      "market": {
+        "day": "2022-11-16",
+        "decision_at": "2022-11-16T08:30:00+08:00",
+        "decision_at_label": "2022-11-16 08:30 CST",
+        "state": "修復",
+        "local_state": "修復",
+        "google_state": "最高風險",
+        "target_exposure": 0.5,
+        "target_label": "50%",
+        "target_note": "研究規則輸出，實際成交與未成交另計",
+        "target_tone": "warn",
+        "decision_summary": "股票目標部位 50%",
+        "sox_contribution": "未抬高當日壓力",
+        "next_review": "下一個台股交易日 08:30",
+        "taiex": {
+          "previous_session": "2022-11-15",
+          "previous_close": 14546.31,
+          "drawdown_60d": -0.04791915928589574,
+          "below_ma60": false,
+          "cutoff_label": "2022-11-15 收盤"
+        },
+        "sox": {
+          "fresh": true,
+          "close_day": "2022-11-15",
+          "available_at": "2022-11-15T21:00:00+00:00",
+          "available_at_label_taipei": "2022-11-16 05:00 CST",
+          "available_at_label_source": "2022-11-15 16:00 EST",
+          "five_day_return": 0.12272158952460477,
+          "new_return": 0.030263374938142684,
+          "cutoff_label": "2022-11-15 收盤"
+        },
+        "model_note": "市場狀態由台股及費半的固定規則重播。法人與信用因子尚未納入市場模型。",
+        "snapshot_short": "b827cef3687b57e4",
+        "snapshot_coverage": "快照範圍 2011-01-01 至 2023-12-31"
+      },
+      "stocks": [
+        {
+          "code": "1216",
+          "price": {
+            "rating": "低",
+            "shock_return": -0.0027905848013392094,
+            "market_impact": 0.0004361563936357854,
+            "sox_impact": -0.003226741194974995,
+            "pairs": 59,
+            "turnover_5d": 575580133,
+            "liquidity_ratio": 1.3428502466305074,
+            "relative_return_20d": -0.08807222531598946,
+            "cutoff_label": "2022-11-15 收盤",
+            "scenario": {
+              "market": -0.03,
+              "sox": -0.05
+            },
+            "method_note": "股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。"
+          },
+          "evidence": {
+            "axes": [
+              {
+                "axis": "營運衝擊",
+                "items": [
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "高效能運算需求",
+                    "published_on": "2022-08-10",
+                    "age_days": 98,
+                    "expires_after_days": 365,
+                    "rating": "低",
+                    "rating_short": "低",
+                    "reviewed_rating": "低",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=80",
+                    "note": "統一 2022 年第二季合併財報第 80 頁：營運部門以食糧、食品、超商及流通等為主，直接承受 AI 設備需求的程度評為低；原物料、利率及匯率風險仍須分開查證。"
+                  }
+                ],
+                "missing": false,
+                "summary": "低"
+              },
+              {
+                "axis": "財務承受力",
+                "items": [
+                  {
+                    "axis": "財務承受力",
+                    "factor": "利率敏感度",
+                    "published_on": "2022-08-10",
+                    "age_days": 98,
+                    "expires_after_days": 180,
+                    "rating": "未知",
+                    "rating_short": "未知",
+                    "reviewed_rating": "未知",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=69",
+                    "note": "財報第 69 頁披露浮動借款利率上升 0.1 個百分點且其他條件不變時，2022 年上半年淨利估減新台幣約 2832 萬元；這是公司揭露的單一衝擊，尚未估計展期及信用利差同升的影響。"
+                  },
+                  {
+                    "axis": "財務承受力",
+                    "factor": "現金緩衝",
+                    "published_on": "2022-08-10",
+                    "age_days": 98,
+                    "expires_after_days": 180,
+                    "rating": "中",
+                    "rating_short": "中",
+                    "reviewed_rating": "中",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=6",
+                    "note": "財報第 6 至 7 頁及第 11 頁：期末現金及約當現金新台幣約 941 億元，上半年營業淨現金流約 232 億元，流動負債約 1997 億元；可作現金緩衝的初步判讀，仍須核對債務及款項到期別。"
+                  }
+                ],
+                "missing": false,
+                "summary": "未知／中"
+              }
+            ]
+          },
+          "recovery": {
+            "stress_return": 4.440892098500626e-16,
+            "worst_from_start": -0.02878787878787903,
+            "rebound": 0.02964118564742657,
+            "relative_return": -0.052871051846178574
+          }
+        },
+        {
+          "code": "2330",
+          "price": {
+            "rating": "高",
+            "shock_return": -0.052552589000259504,
+            "market_impact": -0.04859489989284495,
+            "sox_impact": -0.003957689107414558,
+            "pairs": 59,
+            "turnover_5d": 28257175788,
+            "liquidity_ratio": 1.6542644239557414,
+            "relative_return_20d": 0.06408548022096694,
+            "cutoff_label": "2022-11-15 收盤",
+            "scenario": {
+              "market": -0.03,
+              "sox": -0.05
+            },
+            "method_note": "股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。"
+          },
+          "evidence": {
+            "axes": [
+              {
+                "axis": "營運衝擊",
+                "items": [
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "AI 客戶實際砍單影響",
+                    "published_on": "2022-07-14",
+                    "age_days": 125,
+                    "expires_after_days": 365,
+                    "rating": "未知",
+                    "rating_short": "未知",
+                    "reviewed_rating": "未知",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2",
+                    "note": "該期報告只提供平台營收，無法從這份證據確認特定 AI 客戶其後是否減單。"
+                  },
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "高效能運算需求",
+                    "published_on": "2022-07-14",
+                    "age_days": 125,
+                    "expires_after_days": 365,
+                    "rating": "高",
+                    "rating_short": "高",
+                    "reviewed_rating": "高",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2",
+                    "note": "台積電 2022 年第二季管理報告第 2 頁：HPC 占淨營收 43%；屬高程度運算需求曝險，HPC 包含非 AI 業務，不能以此數字推算 AI 專屬營收或單一客戶曝險。"
+                  }
+                ],
+                "missing": false,
+                "summary": "未知／高"
+              },
+              {
+                "axis": "財務承受力",
+                "items": [
+                  {
+                    "axis": "財務承受力",
+                    "factor": "現金緩衝",
+                    "published_on": "2022-07-14",
+                    "age_days": 125,
+                    "expires_after_days": 180,
+                    "rating": "高",
+                    "rating_short": "高",
+                    "reviewed_rating": "高",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=4",
+                    "note": "管理報告第 4 至 5 頁：依公司口徑期末淨現金儲備新台幣 5357.2 億元，單季營業現金流 3388.5 億元；此為期末現金緩衝的人工判讀，未模擬各期到期債務。"
+                  }
+                ],
+                "missing": false,
+                "summary": "高"
+              }
+            ]
+          },
+          "recovery": {
+            "stress_return": 0.07502799552071604,
+            "worst_from_start": -0.16909294512877981,
+            "rebound": 0.29380053908355785,
+            "relative_return": 0.01819013463344632
+          }
+        }
+      ],
+      "recovery": {
+        "active": true,
+        "stress_entry": "2022-09-27",
+        "note": "以該次最高風險起日前一日收盤為基準，按已公布的日資料累算，截止決策日前收。股價反彈只代表價格修復；是否復倉仍須複核營運及壓力估值。",
+        "rows": [
+          {
+            "code": "1216",
+            "stress_return": 4.440892098500626e-16,
+            "worst_from_start": -0.02878787878787903,
+            "rebound": 0.02964118564742657,
+            "relative_return": -0.052871051846178574
+          },
+          {
+            "code": "2330",
+            "stress_return": 0.07502799552071604,
+            "worst_from_start": -0.16909294512877981,
+            "rebound": 0.29380053908355785,
+            "relative_return": 0.01819013463344632
+          }
+        ]
+      }
+    }
+  ]
+}</script>
+  <noscript><p class="wrap fineprint">此頁的日期與觀察股切換需要 JavaScript；未啟用時仍可閱讀預設的第一個日期與第一檔觀察股。</p></noscript>
+  <script>
+(function () {
+  function setPressed(buttons, activeButton) {
+    buttons.forEach(function (button) {
+      var active = button === activeButton;
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      button.classList.toggle("is-active", active);
+    });
+  }
+  var dateButtons = Array.prototype.slice.call(document.querySelectorAll("[data-date-target]"));
+  var datePanels = Array.prototype.slice.call(document.querySelectorAll(".date-panel"));
+  dateButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var target = button.getAttribute("data-date-target");
+      datePanels.forEach(function (panel) { panel.hidden = panel.id !== target; });
+      setPressed(dateButtons, button);
+    });
+  });
+  datePanels.forEach(function (datePanel) {
+    var stockButtons = Array.prototype.slice.call(datePanel.querySelectorAll("[data-stock-target]"));
+    var stockPanels = Array.prototype.slice.call(datePanel.querySelectorAll(".stock-panel"));
+    stockButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var target = button.getAttribute("data-stock-target");
+        stockPanels.forEach(function (panel) { panel.hidden = panel.id !== target; });
+        stockButtons.forEach(function (candidate) {
+          var active = candidate.getAttribute("data-stock-target") === target;
+          candidate.setAttribute("aria-pressed", active ? "true" : "false");
+          candidate.classList.toggle("is-active", active);
+        });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "start": "2011-01-01",
+  "end": "2023-12-31",
+  "code_sha256": "4956dc46807880ef172102085b6727561830aa0512db1dd4d9e658a9bc527067",
+  "sources": {
+    "taiex": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2011-01-01&end_date=2023-12-31",
+      "fetched_at": "2026-12-06T11:25:02.494693+08:00",
+      "file": "raw/taiex.json",
+      "sha256": "903e8537ca1f6995b146894f363a255e552aa1d08fe0447cb68cfcb2751366b9"
+    },
+    "taiex_total_return": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2011-01-01&end_date=2023-12-31",
+      "fetched_at": "2026-12-06T11:25:02.330277+08:00",
+      "file": "raw/taiex_total_return.json",
+      "sha256": "8a7aca61a0389ce0c0bec64677507b8c2d2fc2c22e3abe2096f107c54bce423d"
+    },
+    "etf": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+      "fetched_at": "2026-12-06T11:25:02.482506+08:00",
+      "file": "raw/etf.json",
+      "sha256": "f9936d680f71f5a60c1c1304716299a6a672484505db8dac231a669e85c9a37a"
+    },
+    "dividends": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividend&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+      "fetched_at": "2026-12-06T11:25:02.232631+08:00",
+      "file": "raw/dividends.json",
+      "sha256": "83adfe9d9421c63abe44e84f1d14602e513d1e952f3df25f02932fa4d715a2a8"
+    },
+    "dividend_dates": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+      "fetched_at": "2026-12-06T11:25:02.452980+08:00",
+      "file": "raw/dividend_dates.json",
+      "sha256": "aea4ddde7edba1088b555b0dc67befadf8747750921d05f1a0a47e415fb715e3"
+    },
+    "splits": {
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+      "fetched_at": "2026-12-06T11:25:02.556113+08:00",
+      "file": "raw/splits.json",
+      "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72"
+    },
+    "sox": {
+      "url": "https://api.nasdaq.com/api/quote/SOX/historical?assetclass=index&fromdate=2011-01-01&todate=2023-12-31&limit=5000",
+      "fetched_at": "2026-12-06T11:25:03.329981+08:00",
+      "file": "raw/sox.json",
+      "sha256": "5a4a018e74e41f13e64c1e24a990ff3783df1c794e7936f03dcb81c114ec2c66"
+    },
+    "audit_2020-03_taiex": {
+      "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20200301&response=json",
+      "fetched_at": "2026-12-06T11:25:02.784710+08:00",
+      "file": "raw/audit_2020-03_taiex.json",
+      "sha256": "91ca924479c4e83bd8ce2a7a458203d4e2d64f2abed430f87aab262607a7da77"
+    },
+    "audit_2020-03_taiex_total_return": {
+      "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20200301&response=json",
+      "fetched_at": "2026-12-06T11:25:02.675364+08:00",
+      "file": "raw/audit_2020-03_taiex_total_return.json",
+      "sha256": "d3b849d65a451a8d2c504dbbbb6c8e50631ac8d71d12a8a505a241af1d4292c3"
+    },
+    "audit_2020-03_etf": {
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20200301&response=json&stockNo=0050",
+      "fetched_at": "2026-12-06T11:25:02.728473+08:00",
+      "file": "raw/audit_2020-03_etf.json",
+      "sha256": "fe466d05858497eeba73378a4db30696ded22aefd22edfb24708dd78b71ff9be"
+    },
+    "audit_2022-10_taiex": {
+      "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20221001&response=json",
+      "fetched_at": "2026-12-06T11:25:03.136223+08:00",
+      "file": "raw/audit_2022-10_taiex.json",
+      "sha256": "9e5a2dc989784cd3dcaf8cbe8fd1e3dca0ae03eec609a3cc3c2ce63f5aa737c5"
+    },
+    "audit_2022-10_taiex_total_return": {
+      "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20221001&response=json",
+      "fetched_at": "2026-12-06T11:25:02.855451+08:00",
+      "file": "raw/audit_2022-10_taiex_total_return.json",
+      "sha256": "3581efd7da1159999cb272cf82a4e140d98815afe79258b1337d9b74e60bc153"
+    },
+    "audit_2022-10_etf": {
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20221001&response=json&stockNo=0050",
+      "fetched_at": "2026-12-06T11:25:02.919453+08:00",
+      "file": "raw/audit_2022-10_etf.json",
+      "sha256": "91b09a096b05428f8425ca163377e2621f7391976eaa64629702c872e2128812"
+    }
+  },
+  "tables": {
+    "taiex": {
+      "file": "taiex.parquet",
+      "sha256": "639bf853ef676b4749c53514b759c3fe76c502f9f2406a0873501c61900311e1",
+      "rows": 3188,
+      "first": "2011-01-03",
+      "last": "2023-12-29"
+    },
+    "taiex_total_return": {
+      "file": "taiex_total_return.parquet",
+      "sha256": "df749559105be43f2633f679824f342600116dfe12a55cbaa1e98b17ab0e1bb0",
+      "rows": 3188,
+      "first": "2011-01-03",
+      "last": "2023-12-29"
+    },
+    "etf": {
+      "file": "etf.parquet",
+      "sha256": "2c9608c15c424681d5b80a4a593d02f46787e19d2bebfdff0b76356313b72810",
+      "rows": 3188,
+      "first": "2011-01-03",
+      "last": "2023-12-29"
+    },
+    "sox": {
+      "file": "sox.parquet",
+      "sha256": "0891fec130db541d249f19e416d9fd2453890d29923d801af947e13277607bbc",
+      "rows": 3316,
+      "first": "2011-01-03",
+      "last": "2023-12-29"
+    },
+    "dividends": {
+      "file": "dividends.parquet",
+      "sha256": "bc3cf0416e06404e7b7fe11959e5bae4d90c618ac5e908f72f7b85b321960121",
+      "rows": 20,
+      "first": "2011-10-26",
+      "last": "2023-07-18"
+    },
+    "splits": {
+      "file": "splits.parquet",
+      "sha256": "d7e3a2b9588df70ab288baaf6eb7f33f2f31dbd2ac4b15d3f175e66c788fd324",
+      "rows": 0,
+      "first": null,
+      "last": null
+    }
+  },
+  "twse_audit": [
+    {
+      "month": "2020-03",
+      "table": "taiex",
+      "matched_days": 22
+    },
+    {
+      "month": "2020-03",
+      "table": "taiex_total_return",
+      "matched_days": 22
+    },
+    {
+      "month": "2020-03",
+      "table": "etf",
+      "matched_days": 22
+    },
+    {
+      "month": "2022-10",
+      "table": "taiex",
+      "matched_days": 20
+    },
+    {
+      "month": "2022-10",
+      "table": "taiex_total_return",
+      "matched_days": 20
+    },
+    {
+      "month": "2022-10",
+      "table": "etf",
+      "matched_days": 20
+    }
+  ]
+}

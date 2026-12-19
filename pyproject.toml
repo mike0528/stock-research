@@ -1,0 +1,19 @@
+[project]
+name = "stock-research"
+version = "0.1.0"
+description = "台股市場風險與選股研究"
+requires-python = ">=3.12"
+dependencies = ["duckdb>=1.4,<2", "pytz>=2025"]
+
+[project.scripts]
+stock-research = "stock_research.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

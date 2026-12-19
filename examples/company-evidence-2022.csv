@@ -1,0 +1,7 @@
+stock_id,axis,factor,published_on,rating,source,note
+2330,營運衝擊,高效能運算需求,2022-07-14,高,https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2,台積電 2022 年第二季管理報告第 2 頁：HPC 占淨營收 43%；屬高程度運算需求曝險，HPC 包含非 AI 業務，不能以此數字推算 AI 專屬營收或單一客戶曝險。
+2330,營運衝擊,AI 客戶實際砍單影響,2022-07-14,未知,https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2,該期報告只提供平台營收，無法從這份證據確認特定 AI 客戶其後是否減單。
+2330,財務承受力,現金緩衝,2022-07-14,高,https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=4,管理報告第 4 至 5 頁：依公司口徑期末淨現金儲備新台幣 5357.2 億元，單季營業現金流 3388.5 億元；此為期末現金緩衝的人工判讀，未模擬各期到期債務。
+1216,營運衝擊,高效能運算需求,2022-08-10,低,https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=80,統一 2022 年第二季合併財報第 80 頁：營運部門以食糧、食品、超商及流通等為主，直接承受 AI 設備需求的程度評為低；原物料、利率及匯率風險仍須分開查證。
+1216,財務承受力,現金緩衝,2022-08-10,中,https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=6,財報第 6 至 7 頁及第 11 頁：期末現金及約當現金新台幣約 941 億元，上半年營業淨現金流約 232 億元，流動負債約 1997 億元；可作現金緩衝的初步判讀，仍須核對債務及款項到期別。
+1216,財務承受力,利率敏感度,2022-08-10,未知,https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=69,財報第 69 頁披露浮動借款利率上升 0.1 個百分點且其他條件不變時，2022 年上半年淨利估減新台幣約 2832 萬元；這是公司揭露的單一衝擊，尚未估計展期及信用利差同升的影響。

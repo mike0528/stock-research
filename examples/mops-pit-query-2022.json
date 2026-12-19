@@ -1,0 +1,69 @@
+{
+  "captured_at": "2026-12-06T12:00:41+08:00",
+  "frontend_asset": "https://mops.twse.com.tw/mops/assets/t05st10_ifrs.js",
+  "api_base": "https://mops.twse.com.tw/mops/api/",
+  "queries": [
+    {
+      "purpose": "Current MOPS query for 1216 June 2022 monthly revenue",
+      "method": "POST",
+      "endpoint": "https://mops.twse.com.tw/mops/api/t05st10_ifrs",
+      "request": {
+        "companyId": "1216",
+        "dataType": "2",
+        "subsidiaryCompanyId": "",
+        "year": "111",
+        "month": "6"
+      },
+      "response": {
+        "code": 200,
+        "message": "查詢成功",
+        "datetime": "115/12/06 12:00:41",
+        "result": {
+          "yymm": "11106",
+          "companyAbbreviation": "統一",
+          "data": [
+            ["本月", "44,266,245"],
+            ["去年同期", "39,253,261"],
+            ["增減金額", "5,012,984"],
+            ["增減百分比", "12.77"],
+            ["本年累計", "254,734,228"],
+            ["去年累計", "232,797,132"],
+            ["增減金額", "21,937,096"],
+            ["增減百分比", "9.42"],
+            ["備註/營收變化原因說明", ""]
+          ]
+        }
+      },
+      "pit_assessment": "The response datetime is when this historical query was served, not when the June revenue was first filed. No original first-publication timestamp or revision history is returned."
+    },
+    {
+      "purpose": "Historical MOPS disclosure record for 1216 Q2 2022 financial-report board approval",
+      "method": "POST",
+      "endpoint": "https://mops.twse.com.tw/mops/api/t05st01",
+      "request": {
+        "companyId": "1216",
+        "year": "111",
+        "month": "8",
+        "firstDay": "",
+        "lastDay": ""
+      },
+      "response_record": {
+        "companyId": "1216",
+        "companyName": "統一",
+        "speakDate": "111/08/10",
+        "speakTime": "16:20:53",
+        "subject": "公告本公司董事會通過111年第2季合併財務報告",
+        "detail_request": {
+          "apiName": "t05st01_detail",
+          "parameters": {
+            "enterDate": "1110810",
+            "serialNumber": "2",
+            "companyId": "1216",
+            "marketKind": "sii"
+          }
+        }
+      },
+      "pit_assessment": "This is the board-approval disclosure time, not proof that the numerical report was already uploaded. The original report PDF was separately verified in the TWSE document archive at 2022-08-10 16:41:18."
+    }
+  ]
+}

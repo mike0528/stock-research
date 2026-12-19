@@ -1,0 +1,6 @@
+stock_id,event,available_at,effective_date,source_url,source_record_id,to_stock_id,ratio_from,ratio_to
+6251,delisting_announced,2022-06-27T17:42:52+08:00,2022-08-25,https://mops.twse.com.tw/mops/#/web/t05st01,6251-1110627-1,,,
+6251,trading_stop,2022-07-13T09:15:00+08:00,2022-08-15,https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=099b1a66-92f7-47a2-b29c-840609170bf1,6251-moneydj-20220713-stop,,,
+6251,share_conversion_1_to_1_3715,2022-07-13T09:15:00+08:00,2022-08-25,https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=099b1a66-92f7-47a2-b29c-840609170bf1,6251-moneydj-20220713-conversion,3715,1,1
+2456,trading_halt,2021-06-29T18:43:35+08:00,2021-06-30,https://mops.twse.com.tw/mops/#/web/t05st01,2456-1100629-1,,,
+2456,trading_resume,2021-06-30T17:40:19+08:00,2021-07-01,https://mops.twse.com.tw/mops/#/web/t05st01,2456-1100630-4,,,

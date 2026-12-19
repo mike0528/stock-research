@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.env
+.env.*
+
+# 預設排除大型原始資料、快取與本機產出；只追蹤可重播的精簡快照與已完成報告。
+data/*
+!data/market-2011-2023/
+!data/companies-2022/
+!data/companies-6251-2022-case/
+!data/companies-conversion-2022-case/
+!data/pit-cases-20261208/
+reports/*
+!reports/display-2022-trial/
+!reports/company-risk-2022/
+!reports/market-2012-2018/
+!reports/market-2019-2023/
+!reports/market-2019-2023-delay/
+!reports/market-2019-2023-replay-company-phase/
+!reports/panel-expanded-2022/
+examples/.twse-raw-cache/

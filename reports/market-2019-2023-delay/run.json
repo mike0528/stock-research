@@ -1,0 +1,10 @@
+{
+  "snapshot_manifest_sha256": "b827cef3687b57e4e0ecf130a47ef51bdc64b3c91f495bcff10b1d8f88e27f1d",
+  "build_sha256": "93f2e0d81ed343bb31721ae4a8b257431365330028aeba843238e7fac77bc3b5",
+  "start": "2019-01-01",
+  "end": "2023-12-31",
+  "execution_delay": 1,
+  "initial_cash_twd": 10000000,
+  "python": "3.14.7",
+  "duckdb": "1.5.6"
+}

@@ -1,0 +1,662 @@
+{
+  "schema": 1,
+  "scope": "展示版：既有快照的市場風險卡與個股觀察卡；非每日自動更新、非選股排名、非估值、非交易建議",
+  "provenance": {
+    "market_snapshot_sha256": "b827cef3687b57e4e0ecf130a47ef51bdc64b3c91f495bcff10b1d8f88e27f1d",
+    "market_coverage": {
+      "start": "2011-01-01",
+      "end": "2023-12-31"
+    },
+    "market_code_sha256": "4956dc46807880ef172102085b6727561830aa0512db1dd4d9e658a9bc527067",
+    "market_sources": [
+      {
+        "name": "audit_2020-03_etf",
+        "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20200301&response=json&stockNo=0050",
+        "fetched_at": "2026-12-06T11:25:02.728473+08:00",
+        "sha256": "fe466d05858497eeba73378a4db30696ded22aefd22edfb24708dd78b71ff9be",
+        "file": "raw/audit_2020-03_etf.json"
+      },
+      {
+        "name": "audit_2020-03_taiex",
+        "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20200301&response=json",
+        "fetched_at": "2026-12-06T11:25:02.784710+08:00",
+        "sha256": "91ca924479c4e83bd8ce2a7a458203d4e2d64f2abed430f87aab262607a7da77",
+        "file": "raw/audit_2020-03_taiex.json"
+      },
+      {
+        "name": "audit_2020-03_taiex_total_return",
+        "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20200301&response=json",
+        "fetched_at": "2026-12-06T11:25:02.675364+08:00",
+        "sha256": "d3b849d65a451a8d2c504dbbbb6c8e50631ac8d71d12a8a505a241af1d4292c3",
+        "file": "raw/audit_2020-03_taiex_total_return.json"
+      },
+      {
+        "name": "audit_2022-10_etf",
+        "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20221001&response=json&stockNo=0050",
+        "fetched_at": "2026-12-06T11:25:02.919453+08:00",
+        "sha256": "91b09a096b05428f8425ca163377e2621f7391976eaa64629702c872e2128812",
+        "file": "raw/audit_2022-10_etf.json"
+      },
+      {
+        "name": "audit_2022-10_taiex",
+        "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20221001&response=json",
+        "fetched_at": "2026-12-06T11:25:03.136223+08:00",
+        "sha256": "9e5a2dc989784cd3dcaf8cbe8fd1e3dca0ae03eec609a3cc3c2ce63f5aa737c5",
+        "file": "raw/audit_2022-10_taiex.json"
+      },
+      {
+        "name": "audit_2022-10_taiex_total_return",
+        "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MFI94U?date=20221001&response=json",
+        "fetched_at": "2026-12-06T11:25:02.855451+08:00",
+        "sha256": "3581efd7da1159999cb272cf82a4e140d98815afe79258b1337d9b74e60bc153",
+        "file": "raw/audit_2022-10_taiex_total_return.json"
+      },
+      {
+        "name": "dividend_dates",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.452980+08:00",
+        "sha256": "aea4ddde7edba1088b555b0dc67befadf8747750921d05f1a0a47e415fb715e3",
+        "file": "raw/dividend_dates.json"
+      },
+      {
+        "name": "dividends",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividend&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.232631+08:00",
+        "sha256": "83adfe9d9421c63abe44e84f1d14602e513d1e952f3df25f02932fa4d715a2a8",
+        "file": "raw/dividends.json"
+      },
+      {
+        "name": "etf",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.482506+08:00",
+        "sha256": "f9936d680f71f5a60c1c1304716299a6a672484505db8dac231a669e85c9a37a",
+        "file": "raw/etf.json"
+      },
+      {
+        "name": "sox",
+        "url": "https://api.nasdaq.com/api/quote/SOX/historical?assetclass=index&fromdate=2011-01-01&todate=2023-12-31&limit=5000",
+        "fetched_at": "2026-12-06T11:25:03.329981+08:00",
+        "sha256": "5a4a018e74e41f13e64c1e24a990ff3783df1c794e7936f03dcb81c114ec2c66",
+        "file": "raw/sox.json"
+      },
+      {
+        "name": "splits",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&data_id=0050&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.556113+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": "raw/splits.json"
+      },
+      {
+        "name": "taiex",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.494693+08:00",
+        "sha256": "903e8537ca1f6995b146894f363a255e552aa1d08fe0447cb68cfcb2751366b9",
+        "file": "raw/taiex.json"
+      },
+      {
+        "name": "taiex_total_return",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2011-01-01&end_date=2023-12-31",
+        "fetched_at": "2026-12-06T11:25:02.330277+08:00",
+        "sha256": "8a7aca61a0389ce0c0bec64677507b8c2d2fc2c22e3abe2096f107c54bce423d",
+        "file": "raw/taiex_total_return.json"
+      }
+    ],
+    "twse_audit": [
+      {
+        "month": "2020-03",
+        "table": "taiex",
+        "matched_days": 22
+      },
+      {
+        "month": "2020-03",
+        "table": "taiex_total_return",
+        "matched_days": 22
+      },
+      {
+        "month": "2020-03",
+        "table": "etf",
+        "matched_days": 22
+      },
+      {
+        "month": "2022-10",
+        "table": "taiex",
+        "matched_days": 20
+      },
+      {
+        "month": "2022-10",
+        "table": "taiex_total_return",
+        "matched_days": 20
+      },
+      {
+        "month": "2022-10",
+        "table": "etf",
+        "matched_days": 20
+      }
+    ],
+    "company_snapshot_sha256": "852fdc0e2f68b86ee5a32a14b238ac445883ba4681a472227b044ad97aee6218",
+    "company_coverage": {
+      "start": "2022-04-01",
+      "end": "2022-12-30",
+      "codes": {
+        "1216": {
+          "first": "2022-04-01",
+          "last": "2022-12-30",
+          "trades": 190,
+          "returns": 189
+        },
+        "2330": {
+          "first": "2022-04-01",
+          "last": "2022-12-30",
+          "trades": 190,
+          "returns": 189
+        }
+      }
+    },
+    "company_code_sha256": "cc8da3a28fdbab0eb420bb18a9f1c65d9af35ebda57890a3f30517eb77cafd32",
+    "company_sources": [
+      {
+        "name": "raw/1216-dividends.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&data_id=1216&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:22.899136+08:00",
+        "sha256": "3040431eb0e8245605221fb0e23b736c5d9c2b7b67aca863ada3fe77fedb360c",
+        "file": null
+      },
+      {
+        "name": "raw/1216-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=1216&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:22.590748+08:00",
+        "sha256": "e31fcf0470ded9c40b759113f4e7746ea127400e948f711f71d852238991e023",
+        "file": null
+      },
+      {
+        "name": "raw/1216-reductions.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&data_id=1216&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.308584+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": null
+      },
+      {
+        "name": "raw/1216-splits.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&data_id=1216&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.106019+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": null
+      },
+      {
+        "name": "raw/2330-dividends.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDividendResult&data_id=2330&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.729642+08:00",
+        "sha256": "d10bffa11dfecb417f6414850b7895b5020dc4c8e69982dd5d317bc32883d8c7",
+        "file": null
+      },
+      {
+        "name": "raw/2330-prices.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=2330&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.553419+08:00",
+        "sha256": "55e61f026d4d539443139107aeeb2c293207081ac03eb55ed71114845238aa5f",
+        "file": null
+      },
+      {
+        "name": "raw/2330-reductions.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCapitalReductionReferencePrice&data_id=2330&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:24.081788+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": null
+      },
+      {
+        "name": "raw/2330-splits.json",
+        "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSplitPrice&data_id=2330&start_date=2022-04-01&end_date=2022-12-30",
+        "fetched_at": "2026-12-06T11:36:23.913649+08:00",
+        "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+        "file": null
+      }
+    ],
+    "evidence": {
+      "path": "examples/company-evidence-2022.csv",
+      "sha256": "57812a4e9c68f1077218d3094bff9bd2c23cd3cb35c4dd56757a971e5f351bfe",
+      "records": 6
+    },
+    "code_sha256": "f398da93267b7760ba35ff467ef270677f5d6cf52412b8135812dfc6701fd05f",
+    "inputs": {
+      "market_snapshot": "data/market-2011-2023",
+      "company_snapshot": "data/companies-2022",
+      "evidence": "examples/company-evidence-2022.csv"
+    },
+    "limitations": [
+      "展示版只重播既有歷史快照，不自動更新資料，也不寫入前瞻帳本。",
+      "市場狀態由台股及費半的固定規則重播；法人與信用因子尚未納入市場模型。",
+      "個股評估供觀察，市場持股上限仍適用；跌後買價與復倉排序須另行重估。",
+      "股價情境為固定敏感度試算，不是當日跌幅或崩盤機率預測；營運衝擊與財務承受力使用附來源的人工覆核，逾期列未知。",
+      "修復期只顯示價格修復觀察；股價反彈不代表可復倉，未產出估值價帶或買進排名。",
+      "快照為日後整理之歷史資料，擷取時間與來源雜湊列於下方；非 2022 年盤前即時封存，供應商後續修訂與完整歷史版本限制見 README 與資料需求。",
+      "2024–2025 保留期未開啟；本頁不包含正式選股、估值或復倉回測結論。"
+    ]
+  },
+  "dates": [
+    {
+      "date": "2022-10-12",
+      "market": {
+        "day": "2022-10-12",
+        "decision_at": "2022-10-12T08:30:00+08:00",
+        "decision_at_label": "2022-10-12 08:30 CST",
+        "state": "最高風險",
+        "local_state": "最高風險",
+        "google_state": "最高風險",
+        "target_exposure": 0.0,
+        "target_label": "0%",
+        "target_note": "可建議暫時清倉，實際成交另計",
+        "target_tone": "danger",
+        "decision_summary": "股票目標部位 0%（可建議暫時清倉，實際成交另計）",
+        "sox_contribution": "未抬高當日壓力",
+        "next_review": "下一個台股交易日 08:30",
+        "taiex": {
+          "previous_session": "2022-10-11",
+          "previous_close": 13106.03,
+          "drawdown_60d": -0.15256070790051368,
+          "below_ma60": true,
+          "cutoff_label": "2022-10-11 收盤"
+        },
+        "sox": {
+          "fresh": true,
+          "close_day": "2022-10-11",
+          "available_at": "2022-10-11T20:00:00+00:00",
+          "available_at_label_taipei": "2022-10-12 04:00 CST",
+          "available_at_label_source": "2022-10-11 16:00 EDT",
+          "five_day_return": -0.11264304370607703,
+          "new_return": -0.02498527692564645,
+          "cutoff_label": "2022-10-11 收盤"
+        },
+        "model_note": "市場狀態由台股及費半的固定規則重播。法人與信用因子尚未納入市場模型。",
+        "snapshot_short": "b827cef3687b57e4",
+        "snapshot_coverage": "快照範圍 2011-01-01 至 2023-12-31"
+      },
+      "stocks": [
+        {
+          "code": "1216",
+          "price": {
+            "rating": "低",
+            "shock_return": -0.0049526005170633615,
+            "market_impact": -0.0046734312102528755,
+            "sox_impact": -0.00027916930681048615,
+            "pairs": 59,
+            "turnover_5d": 355239057,
+            "liquidity_ratio": 0.7927791442329015,
+            "relative_return_20d": 0.10423470827789161,
+            "cutoff_label": "2022-10-11 收盤",
+            "scenario": {
+              "market": -0.03,
+              "sox": -0.05
+            },
+            "method_note": "股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。"
+          },
+          "evidence": {
+            "axes": [
+              {
+                "axis": "營運衝擊",
+                "items": [
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "高效能運算需求",
+                    "published_on": "2022-08-10",
+                    "age_days": 63,
+                    "expires_after_days": 365,
+                    "rating": "低",
+                    "rating_short": "低",
+                    "reviewed_rating": "低",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=80",
+                    "note": "統一 2022 年第二季合併財報第 80 頁：營運部門以食糧、食品、超商及流通等為主，直接承受 AI 設備需求的程度評為低；原物料、利率及匯率風險仍須分開查證。"
+                  }
+                ],
+                "missing": false,
+                "summary": "低"
+              },
+              {
+                "axis": "財務承受力",
+                "items": [
+                  {
+                    "axis": "財務承受力",
+                    "factor": "利率敏感度",
+                    "published_on": "2022-08-10",
+                    "age_days": 63,
+                    "expires_after_days": 180,
+                    "rating": "未知",
+                    "rating_short": "未知",
+                    "reviewed_rating": "未知",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=69",
+                    "note": "財報第 69 頁披露浮動借款利率上升 0.1 個百分點且其他條件不變時，2022 年上半年淨利估減新台幣約 2832 萬元；這是公司揭露的單一衝擊，尚未估計展期及信用利差同升的影響。"
+                  },
+                  {
+                    "axis": "財務承受力",
+                    "factor": "現金緩衝",
+                    "published_on": "2022-08-10",
+                    "age_days": 63,
+                    "expires_after_days": 180,
+                    "rating": "中",
+                    "rating_short": "中",
+                    "reviewed_rating": "中",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=6",
+                    "note": "財報第 6 至 7 頁及第 11 頁：期末現金及約當現金新台幣約 941 億元，上半年營業淨現金流約 232 億元，流動負債約 1997 億元；可作現金緩衝的初步判讀，仍須核對債務及款項到期別。"
+                  }
+                ],
+                "missing": false,
+                "summary": "未知／中"
+              }
+            ]
+          },
+          "recovery": null
+        },
+        {
+          "code": "2330",
+          "price": {
+            "rating": "中",
+            "shock_return": -0.0450462076233807,
+            "market_impact": -0.03910625386828703,
+            "sox_impact": -0.005939953755093663,
+            "pairs": 59,
+            "turnover_5d": 18225995343,
+            "liquidity_ratio": 1.3115552754985265,
+            "relative_return_20d": -0.06394195862250518,
+            "cutoff_label": "2022-10-11 收盤",
+            "scenario": {
+              "market": -0.03,
+              "sox": -0.05
+            },
+            "method_note": "股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。"
+          },
+          "evidence": {
+            "axes": [
+              {
+                "axis": "營運衝擊",
+                "items": [
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "AI 客戶實際砍單影響",
+                    "published_on": "2022-07-14",
+                    "age_days": 90,
+                    "expires_after_days": 365,
+                    "rating": "未知",
+                    "rating_short": "未知",
+                    "reviewed_rating": "未知",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2",
+                    "note": "該期報告只提供平台營收，無法從這份證據確認特定 AI 客戶其後是否減單。"
+                  },
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "高效能運算需求",
+                    "published_on": "2022-07-14",
+                    "age_days": 90,
+                    "expires_after_days": 365,
+                    "rating": "高",
+                    "rating_short": "高",
+                    "reviewed_rating": "高",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2",
+                    "note": "台積電 2022 年第二季管理報告第 2 頁：HPC 占淨營收 43%；屬高程度運算需求曝險，HPC 包含非 AI 業務，不能以此數字推算 AI 專屬營收或單一客戶曝險。"
+                  }
+                ],
+                "missing": false,
+                "summary": "未知／高"
+              },
+              {
+                "axis": "財務承受力",
+                "items": [
+                  {
+                    "axis": "財務承受力",
+                    "factor": "現金緩衝",
+                    "published_on": "2022-07-14",
+                    "age_days": 90,
+                    "expires_after_days": 180,
+                    "rating": "高",
+                    "rating_short": "高",
+                    "reviewed_rating": "高",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=4",
+                    "note": "管理報告第 4 至 5 頁：依公司口徑期末淨現金儲備新台幣 5357.2 億元，單季營業現金流 3388.5 億元；此為期末現金緩衝的人工判讀，未模擬各期到期債務。"
+                  }
+                ],
+                "missing": false,
+                "summary": "高"
+              }
+            ]
+          },
+          "recovery": null
+        }
+      ],
+      "recovery": {
+        "active": false,
+        "stress_entry": null,
+        "note": "",
+        "rows": []
+      }
+    },
+    {
+      "date": "2022-11-16",
+      "market": {
+        "day": "2022-11-16",
+        "decision_at": "2022-11-16T08:30:00+08:00",
+        "decision_at_label": "2022-11-16 08:30 CST",
+        "state": "修復",
+        "local_state": "修復",
+        "google_state": "最高風險",
+        "target_exposure": 0.5,
+        "target_label": "50%",
+        "target_note": "研究規則輸出，實際成交與未成交另計",
+        "target_tone": "warn",
+        "decision_summary": "股票目標部位 50%",
+        "sox_contribution": "未抬高當日壓力",
+        "next_review": "下一個台股交易日 08:30",
+        "taiex": {
+          "previous_session": "2022-11-15",
+          "previous_close": 14546.31,
+          "drawdown_60d": -0.04791915928589574,
+          "below_ma60": false,
+          "cutoff_label": "2022-11-15 收盤"
+        },
+        "sox": {
+          "fresh": true,
+          "close_day": "2022-11-15",
+          "available_at": "2022-11-15T21:00:00+00:00",
+          "available_at_label_taipei": "2022-11-16 05:00 CST",
+          "available_at_label_source": "2022-11-15 16:00 EST",
+          "five_day_return": 0.12272158952460477,
+          "new_return": 0.030263374938142684,
+          "cutoff_label": "2022-11-15 收盤"
+        },
+        "model_note": "市場狀態由台股及費半的固定規則重播。法人與信用因子尚未納入市場模型。",
+        "snapshot_short": "b827cef3687b57e4",
+        "snapshot_coverage": "快照範圍 2011-01-01 至 2023-12-31"
+      },
+      "stocks": [
+        {
+          "code": "1216",
+          "price": {
+            "rating": "低",
+            "shock_return": -0.0027905848013392094,
+            "market_impact": 0.0004361563936357854,
+            "sox_impact": -0.003226741194974995,
+            "pairs": 59,
+            "turnover_5d": 575580133,
+            "liquidity_ratio": 1.3428502466305074,
+            "relative_return_20d": -0.08807222531598946,
+            "cutoff_label": "2022-11-15 收盤",
+            "scenario": {
+              "market": -0.03,
+              "sox": -0.05
+            },
+            "method_note": "股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。"
+          },
+          "evidence": {
+            "axes": [
+              {
+                "axis": "營運衝擊",
+                "items": [
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "高效能運算需求",
+                    "published_on": "2022-08-10",
+                    "age_days": 98,
+                    "expires_after_days": 365,
+                    "rating": "低",
+                    "rating_short": "低",
+                    "reviewed_rating": "低",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=80",
+                    "note": "統一 2022 年第二季合併財報第 80 頁：營運部門以食糧、食品、超商及流通等為主，直接承受 AI 設備需求的程度評為低；原物料、利率及匯率風險仍須分開查證。"
+                  }
+                ],
+                "missing": false,
+                "summary": "低"
+              },
+              {
+                "axis": "財務承受力",
+                "items": [
+                  {
+                    "axis": "財務承受力",
+                    "factor": "利率敏感度",
+                    "published_on": "2022-08-10",
+                    "age_days": 98,
+                    "expires_after_days": 180,
+                    "rating": "未知",
+                    "rating_short": "未知",
+                    "reviewed_rating": "未知",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=69",
+                    "note": "財報第 69 頁披露浮動借款利率上升 0.1 個百分點且其他條件不變時，2022 年上半年淨利估減新台幣約 2832 萬元；這是公司揭露的單一衝擊，尚未估計展期及信用利差同升的影響。"
+                  },
+                  {
+                    "axis": "財務承受力",
+                    "factor": "現金緩衝",
+                    "published_on": "2022-08-10",
+                    "age_days": 98,
+                    "expires_after_days": 180,
+                    "rating": "中",
+                    "rating_short": "中",
+                    "reviewed_rating": "中",
+                    "stale": false,
+                    "source": "https://ir.sp88.tw/upload/file/fin_sub_202312251807415976.pdf#page=6",
+                    "note": "財報第 6 至 7 頁及第 11 頁：期末現金及約當現金新台幣約 941 億元，上半年營業淨現金流約 232 億元，流動負債約 1997 億元；可作現金緩衝的初步判讀，仍須核對債務及款項到期別。"
+                  }
+                ],
+                "missing": false,
+                "summary": "未知／中"
+              }
+            ]
+          },
+          "recovery": {
+            "stress_return": 4.440892098500626e-16,
+            "worst_from_start": -0.02878787878787903,
+            "rebound": 0.02964118564742657,
+            "relative_return": -0.052871051846178574
+          }
+        },
+        {
+          "code": "2330",
+          "price": {
+            "rating": "高",
+            "shock_return": -0.052552589000259504,
+            "market_impact": -0.04859489989284495,
+            "sox_impact": -0.003957689107414558,
+            "pairs": 59,
+            "turnover_5d": 28257175788,
+            "liquidity_ratio": 1.6542644239557414,
+            "relative_return_20d": 0.06408548022096694,
+            "cutoff_label": "2022-11-15 收盤",
+            "scenario": {
+              "market": -0.03,
+              "sox": -0.05
+            },
+            "method_note": "股價情境：台股 −3%、費半 −5%，用盤前已知的近 60 個台股交易日估計兩項敏感度。分項是控制另一指數後的歷史關聯。這是固定情境的敏感度試算，不是當日跌幅或崩盤機率預測。"
+          },
+          "evidence": {
+            "axes": [
+              {
+                "axis": "營運衝擊",
+                "items": [
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "AI 客戶實際砍單影響",
+                    "published_on": "2022-07-14",
+                    "age_days": 125,
+                    "expires_after_days": 365,
+                    "rating": "未知",
+                    "rating_short": "未知",
+                    "reviewed_rating": "未知",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2",
+                    "note": "該期報告只提供平台營收，無法從這份證據確認特定 AI 客戶其後是否減單。"
+                  },
+                  {
+                    "axis": "營運衝擊",
+                    "factor": "高效能運算需求",
+                    "published_on": "2022-07-14",
+                    "age_days": 125,
+                    "expires_after_days": 365,
+                    "rating": "高",
+                    "rating_short": "高",
+                    "reviewed_rating": "高",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=2",
+                    "note": "台積電 2022 年第二季管理報告第 2 頁：HPC 占淨營收 43%；屬高程度運算需求曝險，HPC 包含非 AI 業務，不能以此數字推算 AI 專屬營收或單一客戶曝險。"
+                  }
+                ],
+                "missing": false,
+                "summary": "未知／高"
+              },
+              {
+                "axis": "財務承受力",
+                "items": [
+                  {
+                    "axis": "財務承受力",
+                    "factor": "現金緩衝",
+                    "published_on": "2022-07-14",
+                    "age_days": 125,
+                    "expires_after_days": 180,
+                    "rating": "高",
+                    "rating_short": "高",
+                    "reviewed_rating": "高",
+                    "stale": false,
+                    "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2022-07/a49bf25516daeca5a101ec03c0852de00c8a1d7c/2Q22ManagementReport.pdf#page=4",
+                    "note": "管理報告第 4 至 5 頁：依公司口徑期末淨現金儲備新台幣 5357.2 億元，單季營業現金流 3388.5 億元；此為期末現金緩衝的人工判讀，未模擬各期到期債務。"
+                  }
+                ],
+                "missing": false,
+                "summary": "高"
+              }
+            ]
+          },
+          "recovery": {
+            "stress_return": 0.07502799552071604,
+            "worst_from_start": -0.16909294512877981,
+            "rebound": 0.29380053908355785,
+            "relative_return": 0.01819013463344632
+          }
+        }
+      ],
+      "recovery": {
+        "active": true,
+        "stress_entry": "2022-09-27",
+        "note": "以該次最高風險起日前一日收盤為基準，按已公布的日資料累算，截止決策日前收。股價反彈只代表價格修復；是否復倉仍須複核營運及壓力估值。",
+        "rows": [
+          {
+            "code": "1216",
+            "stress_return": 4.440892098500626e-16,
+            "worst_from_start": -0.02878787878787903,
+            "rebound": 0.02964118564742657,
+            "relative_return": -0.052871051846178574
+          },
+          {
+            "code": "2330",
+            "stress_return": 0.07502799552071604,
+            "worst_from_start": -0.16909294512877981,
+            "rebound": 0.29380053908355785,
+            "relative_return": 0.01819013463344632
+          }
+        ]
+      }
+    }
+  ]
+}
