@@ -13,6 +13,7 @@ from .company_data import (
 from .company_risk import company_cards, last_stress_entry, read_evidence
 from .corporate_actions import apply_actions, parse_actions, parse_positions
 from .costs import COST_MODELS, LEGACY, cost_model
+from .daily import DEFAULT_LOOKBACK_DAYS, DEFAULT_STOCKS, daily_run
 from .data import TAIPEI, digest, read_snapshot, sync
 from .display import build_display, write_display
 from .market import decisions, market_days, stress_labels
@@ -64,6 +65,19 @@ def arguments():
     display.add_argument("--stock", action="append", default=[])
     display.add_argument("--evidence", type=Path)
     display.add_argument("--output", type=Path, required=True)
+    daily = commands.add_parser(
+        "daily", help="D1 每日盤前運行：擷取新資料、檢查截止、產生頁面並寫入前瞻帳本",
+    )
+    daily.add_argument(
+        "--date", type=date.fromisoformat,
+        help="決策日（預設：現在時間的下一個可運行台股交易日）",
+    )
+    daily.add_argument("--stock", action="append", default=[], help="觀察股，預設 1216、2330")
+    daily.add_argument("--evidence", type=Path)
+    daily.add_argument("--snapshot-root", type=Path, default=Path("data/daily"))
+    daily.add_argument("--ledger-dir", type=Path, default=Path("data/forward-ledger"))
+    daily.add_argument("--lookback-days", type=int, default=DEFAULT_LOOKBACK_DAYS)
+    daily.add_argument("--output", type=Path, required=True)
     cases = commands.add_parser("sync-pit-cases", help="建立人工覆核具名案例快照")
     cases.add_argument("--facts", type=Path, required=True)
     cases.add_argument("--events", type=Path, required=True)
@@ -126,6 +140,18 @@ def arguments():
 
 
 def run(args):
+    if args.command == "daily":
+        summary = daily_run(
+            output=args.output,
+            snapshot_root=args.snapshot_root,
+            ledger_dir=args.ledger_dir,
+            decision_day=args.date,
+            stocks=args.stock or list(DEFAULT_STOCKS),
+            evidence=args.evidence,
+            lookback_days=args.lookback_days,
+        )
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return
     if args.command == "sync-pit-cases":
         sync_cases(args.facts, args.events, args.output)
         print(f"已建立具名案例快照：{args.output}")

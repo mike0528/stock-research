@@ -312,6 +312,19 @@ def write_display(output, payload):
                 "display.json": digest(data_text.encode("utf-8")),
             },
         }
+        if payload.get("daily"):
+            daily = payload["daily"]
+            manifest["mode"] = "daily"
+            manifest["daily"] = {
+                "decision_day": daily["decision_day"],
+                "run_at": daily["run_at"],
+                "data_cutoff": daily["data_cutoff"],
+                "check_ok": daily["checks"]["ok"],
+                "warnings": daily["checks"]["warnings"],
+                "ledger_status": daily["ledger"]["status"],
+                "ledger_reason": daily["ledger"]["reason"],
+                "prediction_id": daily["ledger"].get("prediction_id"),
+            }
         (stage / "manifest.json").write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
         )
@@ -1062,6 +1075,19 @@ def _render_provenance(payload):
         if audit else "無證交所抽樣核對紀錄"
     )
     limitations = "".join(f"<li>{esc(item)}</li>" for item in p["limitations"])
+    is_daily = bool(payload.get("daily"))
+    section_note = (
+        "本次執行時間與資料檢查列於上方；快照擷取時間與來源雜湊保留下方。"
+        if is_daily
+        else "同一快照與參數重跑應得到相同頁面內容；快照擷取時間與來源雜湊保留下方。"
+    )
+    nature_title = "每日盤前快照" if is_daily else "固定快照重播"
+    nature_note = (
+        "決策日盤前擷取；無即時報價、無交易下單。"
+        if is_daily else "無即時報價、無每日更新、無交易下單。"
+    )
+    limitations_title = "每日運行界線與已知限制" if is_daily else "展示版界線與已知限制"
+    program_label = "程式雜湊" if is_daily else "展示版程式雜湊"
     return f"""
     <section class="panel" id="provenance" aria-label="資料與版本">
       <div class="section-head">
@@ -1069,7 +1095,7 @@ def _render_provenance(payload):
           <p class="section-kicker">資料與版本</p>
           <h2>來源、快照與資料截止</h2>
         </div>
-        <p class="section-note">同一快照與參數重跑應得到相同頁面內容；快照擷取時間與來源雜湊保留下方。</p>
+        <p class="section-note">{esc(section_note)}</p>
       </div>
       <div class="provenance-grid">
         <div>
@@ -1087,7 +1113,7 @@ def _render_provenance(payload):
           <small>{evidence_text}</small>
         </div>
         <div>
-          <span>展示版程式雜湊</span>
+          <span>{program_label}</span>
           <code class="hash" title="{esc(p["code_sha256"])}">{esc(p["code_sha256"][:16])}…</code>
           <small>市場快照建立時程式：<code title="{esc(p["market_code_sha256"])}">{esc(_short_hash(p["market_code_sha256"]))}</code></small>
         </div>
@@ -1098,8 +1124,8 @@ def _render_provenance(payload):
         </div>
         <div>
           <span>本頁性質</span>
-          <strong>固定快照重播</strong>
-          <small>無即時報價、無每日更新、無交易下單。</small>
+          <strong>{esc(nature_title)}</strong>
+          <small>{esc(nature_note)}</small>
         </div>
       </div>
       {coverage_table}
@@ -1112,7 +1138,7 @@ def _render_provenance(payload):
         {_render_source_table(p["company_sources"])}
       </details>
       <details>
-        <summary>展示版界線與已知限制</summary>
+        <summary>{esc(limitations_title)}</summary>
         <ul class="limitations-list">{limitations}</ul>
       </details>
       <p class="fineprint">同目錄另存 display.json（頁面資料）與 manifest.json（檔案雜湊）。</p>
@@ -1120,8 +1146,96 @@ def _render_provenance(payload):
     """
 
 
+def _render_daily(payload):
+    daily = payload.get("daily")
+    if not daily:
+        return ""
+    checks = daily["checks"]
+    ledger = daily["ledger"]
+    status_labels = {
+        "recorded": "已寫入前瞻帳本",
+        "already_recorded": "已存在，不重複寫入",
+        "skipped": (
+            "未寫入（僅預覽）" if checks.get("ok")
+            else "未寫入（資料檢查未通過）"
+        ),
+    }
+    ledger_tone = {
+        "recorded": "normal", "already_recorded": "normal", "skipped": "warn",
+    }.get(ledger.get("status"), "unknown")
+    watch = "、".join(
+        f"{esc(code)}（截止 {esc(info.get('last_session'))}）"
+        for code, info in sorted(checks.get("watch_stocks", {}).items())
+    ) or "—"
+    warnings = "".join(f"<li>{esc(item)}</li>" for item in checks.get("warnings", []))
+    warning_block = (
+        f'<ul class="limitations-list">{warnings}</ul>'
+        if warnings else "<small>全部必要檢查通過。</small>"
+    )
+    sox_text = "新鮮" if checks.get("sox_fresh") else "過期或無資料（不沿用舊值）"
+    ledger_reason = ledger.get("reason") or ""
+    ledger_note = ledger.get("note") or ""
+    ledger_time = (
+        f"寫入時間 {ledger['recorded_at']}"
+        if ledger.get("status") == "recorded" and ledger.get("recorded_at") else ""
+    )
+    sox_available = checks.get("sox_available_at") or "—"
+    return f"""
+    <section class="panel" id="daily-run" aria-label="每日資料檢查與前瞻帳本">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">每日資料檢查</p>
+          <h2>截止、缺漏與前瞻帳本</h2>
+        </div>
+        <p class="section-note">決策日盤前擷取；失敗或過期不沿用舊值，未通過檢查或不在盤前寫入窗時不寫入帳本。</p>
+      </div>
+      <div class="provenance-grid">
+        <div>
+          <span>決策日</span>
+          <strong>{esc(daily["decision_day"])}</strong>
+          <small>決策時點 {esc(daily.get("decision_at") or "—")}</small>
+        </div>
+        <div>
+          <span>本次執行時間</span>
+          <code>{esc(daily["run_at"])}</code>
+          <small>資料截止 {esc(daily["data_cutoff"])}</small>
+        </div>
+        <div>
+          <span>台股／0050 截止</span>
+          <strong>{esc(checks.get("market_last_session") or "—")}</strong>
+          <small>預期前一交易日 {esc(checks.get("expected_last_session") or "—")}；報酬指數 {esc(checks.get("taiex_total_return_last") or "—")}；0050 {esc(checks.get("etf_last_session") or "—")}</small>
+        </div>
+        <div>
+          <span>費半截止</span>
+          <strong>{esc(checks.get("sox_latest_day") or "無資料")}</strong>
+          <small>可用時間 {esc(sox_available)}；{esc(sox_text)}</small>
+        </div>
+        <div>
+          <span>觀察股截止</span>
+          <small>{watch}</small>
+        </div>
+        <div>
+          <span>資料檢查結果</span>
+          {_badge("通過" if checks.get("ok") else "有警告", "normal" if checks.get("ok") else "warn")}
+          {warning_block}
+        </div>
+        <div>
+          <span>前瞻帳本</span>
+          {_badge(status_labels.get(ledger.get("status"), ledger.get("status")), ledger_tone)}
+          <small>{esc(ledger_time)}</small>
+          <small>{esc(ledger_reason)}</small>
+          <small>{esc(ledger_note)}</small>
+          <small><code>{esc(ledger.get("prediction_id") or "—")}</code></small>
+        </div>
+      </div>
+    </section>
+    """
+
+
 def render_display(payload):
     dates = payload["dates"]
+    daily = payload.get("daily")
+    is_daily = bool(daily)
     date_buttons = []
     date_panels = []
     for index, day in enumerate(dates):
@@ -1143,34 +1257,64 @@ def render_display(payload):
         p["evidence"]["sha256"][:16] if p["evidence"] else "未提供"
     )
     embedded = json.dumps(payload, ensure_ascii=False, indent=2).replace("<", "\\u003c")
+    page_title = (
+        "台股盤前研究｜每日運行" if is_daily
+        else "台股盤前研究展示版｜固定快照重播"
+    )
+    heading = "盤前研究每日運行" if is_daily else "盤前研究展示版"
+    lede = (
+        "每日盤前擷取新資料、檢查截止與缺漏，重播固定市場風險卡與個股觀察卡。"
+        "市場先決定持股上限，個股只用來觀察；不新增估值、混合排名或交易建議。"
+        if is_daily else
+        "用既有歷史快照重播市場風險卡與個股觀察卡。市場先決定持股上限，"
+        "個股只用來觀察；不新增估值、混合排名或交易建議。"
+    )
+    date_chip = (
+        f'<span class="chip">決策日 {esc(dates[0]["date"])}</span>'
+        if is_daily else f'<span class="chip">重播日期 {len(dates)} 天</span>'
+    )
+    mode_chip = "每日運行・非交易建議" if is_daily else "展示版・非交易建議"
+    notice_aria = "每日運行界線" if is_daily else "展示版界線"
+    notice_tail = (
+        "本次執行時間、資料檢查與前瞻帳本狀態列於下方；失敗或過期不沿用舊值。"
+        if is_daily else
+        "目前僅重播既有歷史快照；每日自動運行、前瞻帳本寫入與策略驗收分開處理。"
+    )
+    daily_panel = _render_daily(payload)
+    daily_block = f"\n    {daily_panel.strip()}" if daily_panel else ""
+    footer = (
+        "台股盤前研究每日運行・非交易建議・2024–2025 保留期未開啟"
+        if is_daily else
+        "台股盤前研究展示版・固定快照重播・2024–2025 保留期未開啟"
+    )
     return f"""<!doctype html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>台股盤前研究展示版｜固定快照重播</title>
+  <title>{page_title}</title>
   <style>{STYLE}</style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap">
       <p class="eyebrow">台股趨勢預判與選股研究</p>
-      <h1>盤前研究展示版</h1>
-      <p class="lede">用既有歷史快照重播市場風險卡與個股觀察卡。市場先決定持股上限，個股只用來觀察；不新增估值、混合排名或交易建議。</p>
+      <h1>{heading}</h1>
+      <p class="lede">{lede}</p>
       <div class="meta-chips">
         <span class="chip">市場快照 <code>{esc(p["market_snapshot_sha256"][:16])}</code></span>
         <span class="chip">個股快照 <code>{esc(company_short)}</code></span>
         <span class="chip">覆核證據 <code>{esc(evidence_short)}</code></span>
-        <span class="chip">重播日期 {len(dates)} 天</span>
-        <span class="chip">展示版・非交易建議</span>
+        {date_chip}
+        <span class="chip">{mode_chip}</span>
       </div>
     </div>
   </header>
   <main class="wrap">
-    <section class="notice notice-scope" aria-label="展示版界線">
+    <section class="notice notice-scope" aria-label="{notice_aria}">
       <h2>先看界線</h2>
-      <p>{esc(payload["scope"])}。目前僅重播既有歷史快照；每日自動運行、前瞻帳本寫入與策略驗收分開處理。</p>
-    </section>
+      <p>{esc(payload["scope"])}。{notice_tail}</p>
+    </section>{daily_block}
     <nav class="switch-row" aria-label="選擇決策日期">
       <span class="switch-label">決策日期</span>
       {"".join(date_buttons)}
@@ -1180,7 +1324,7 @@ def render_display(payload):
     </div>
     {_render_provenance(payload)}
   </main>
-  <footer>台股盤前研究展示版・固定快照重播・2024–2025 保留期未開啟</footer>
+  <footer>{footer}</footer>
   <script type="application/json" id="display-data">{embedded}</script>
   <noscript><p class="wrap fineprint">此頁的日期與觀察股切換需要 JavaScript；未啟用時仍可閱讀預設的第一個日期與第一檔觀察股。</p></noscript>
   <script>{SCRIPT}</script>

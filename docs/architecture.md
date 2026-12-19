@@ -10,8 +10,8 @@
 | `backtest.py` | 單一 0050 帳戶，處理股數、現金、應收股息及未成交 | `Portfolio` 只有一個股數，賣出稅亦按 ETF。個股組合需逐檔持股、證券別成本及退出處置，不能直接換代號重跑。 |
 | `corporate_actions.py`、`pit_cases.py` | 從已人工覆核的事件中讀換股比例，依公告可得日及生效日重播持股轉換；8/25 的 6251→3715 有可追溯來源 | 只處理整數股數與已核實案例，不含價格、現金、零股、稅費、委託或完整公司行動表；缺事件不代表沒有事件。 |
 | `account.py`、`account_replay.py`、`selection_replay.py`、`costs.py` | 明確委託的逐股現金／持股會計，含證券別手續費／證交稅／滑價、現金及成交額上限；可重播已核實換股、現金股利應收款與分割；另以固定具名池做等權／動能功能基準 | 成交價由委託檔或當日收盤給定，不含發放日、減資、開盤撮合或策略目標；舊股估值用最近已知收盤，非成交證明；成本模型是每次執行一個排程，混合個股／ETF 帳戶未支援；功能基準不是策略績效。 |
-| `forward_ledger.py` | 只追加的前瞻決策／結果帳本小樣本；盤前時區與截點檢查、快照與規則版本、同時點基準、固定／手動隔離、5／20／60 日 pending／settled／unavailable 結算 | 尚未接每日盤前 CLI 或正式卡片欄位；合成小樣本，無外部時間錨點、完整公司行動或結果修訂版本；不能補證舊歷史版本。 |
-| `cli.py`、`report.py`、`display.py` | `sync`、`sync-companies`、`backtest`、`card`、`display`、`pit-case`、`screen-pit-cases`、`convert-case`、`account-replay`、`baseline-replay`；從快照產出卡片、展示頁、篩選說明與績效 | 報告與展示頁只呈現上游決策、原因及限制，不重新決定目標。`display` 先輸出既有快照的自包含 HTML、資料 JSON 與 manifest；每日更新、排程與帳本寫入留待 D1。新功能先讓小樣本跑通同一入口，再擴大下載。 |
+| `forward_ledger.py` | 只追加的前瞻決策／結果帳本；盤前時區與截點檢查、快照與規則版本、同時點基準、固定／手動隔離、5／20／60 日 pending／settled／unavailable 結算；`daily` 已在決策日盤前時窗寫入固定規則決策 | 尚未接每日 5／20／60 日結算 CLI、排程與失敗通知；無外部時間錨點、完整公司行動或結果修訂版本；不能補證舊歷史版本。 |
+| `cli.py`、`report.py`、`display.py`、`daily.py` | `sync`、`sync-companies`、`backtest`、`card`、`display`、`daily`、`pit-case`、`screen-pit-cases`、`convert-case`、`account-replay`、`baseline-replay`；從快照產出卡片、展示頁、每日盤前頁面、篩選說明與績效 | 報告與展示頁只呈現上游決策、原因及限制，不重新決定目標。`display` 重播既有快照；`daily` 擷取盤前新資料、檢查截止與新鮮度、建立不可覆寫快照、產生每日頁面，只在決策日 08:30–09:00（台北）且檢查通過時寫前瞻帳本。排程、通知與結算尚未接入；新功能先讓小樣本跑通同一入口，再擴大下載。 |
 
 ## 建議的資料流與契約（待實作部分）
 
