@@ -19,6 +19,7 @@
 | 使用者 2026-12-19 核准交付順序：D0 展示版先做，D1 每日自動運行與前瞻紀錄、D2 策略與正式驗證分開。 | 展示版只呈現既有快照與規則；不改交易規則、不新增估值或排名、不開啟保留期。試用問題先記錄，不阻塞 D0。 |
 | D0 展示版完成：`display` 入口產出 `index.html`、`display.json`、`manifest.json`；固定案例 2022-10-12（最高風險、0%、保留 1216／2330）與 2022-11-16（修復、50%、價格修復觀察）。 | 實際產物 `reports/display-2022-trial/index.html`；QA 見[展示版 QA](docs/display-qa-20261219.md)。只重播既有快照，非每日更新或策略結論。 |
 | 完成白話[使用手冊](docs/user-guide.md)並放在 README 最前面：說明系統範圍、名詞、頁面操作、資料取得與 CSV 格式、研究六層流程、全部指令、常見問題與不可用途。 | 給第一次接觸且不懂股票的人；試用展示版或重跑指令前先讀。 |
+| 專案已上傳 GitHub private repo `mike0528/stock-research`（`main` 分支）：含程式、文件、測試、範例、精簡可重播快照與已完成報告；從遠端重新 clone 後 `uv sync --locked --offline`、`uv run --locked --offline pytest -q` 為 134 passed。 | 大型原始資料與快取不進版控（範圍見 README）；展示版頁面在 `reports/display-2022-trial/index.html`。 |
 
 **下一個可交付工作：** D0 展示版已完成並待試用；請先開啟 `reports/display-2022-trial/index.html`，把試用問題記下再討論。下一步由使用者確認是否進 D1（每日盤前更新、排程、過期／缺漏檢查、前瞻帳本接入），或先補正式驗證所需的資料；兩者都不變更交易規則，也不開啟 2024–2025 保留期。[1216 跨期查核](docs/cross-period-check-20261212.md)及[1301／2454 跨期查核](docs/cross-period-check-20261213.md)仍保留原結論。`uv run --locked --offline pytest -q` 目前 134 項通過；`uv run --locked --offline python examples/audit-cross-period-20261213.py` 檢查影像／原檔雜湊與手錄算術，不證明自動抽取或歷史版本完整，視讀與機械 QA 非獨立審核者。品質＋估值草案未凍結，未產生正式估值或回測。**2024–2025 保留期尚未開啟**，須另經使用者確認；B3 名單含現行清單與事後排除，不能直接稱為嚴格樣本外。`account-replay` 股利發放日未知、減資與非現金股利未支援；`stale_price_positions` 只供估值，不代表可成交。
 
