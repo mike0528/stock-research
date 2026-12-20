@@ -4,11 +4,11 @@
 
 > **第一次使用請先讀[使用手冊](docs/user-guide.md)**：用白話說明這個系統在做什麼、怎麼打開展示版、怎麼看數字、怎麼取得資料與怎麼做研究，不需要懂股票或程式。
 
-**儲存庫資料範圍：** 版控只追蹤可重播的精簡快照（`data/market-2011-2023`、`data/companies-2022`、`data/companies-6251-2022-case`、`data/companies-conversion-2022-case`、`data/pit-cases-20261208`）、`examples/` 的範例輸入與 `reports/` 的已完成報告；其餘大型原始資料、快取與暫存輸出（如面板個股快照、`examples/.twse-raw-cache`）不進版控，可用下方指令重建。展示版頁面可直接開啟 [`reports/display-2022-trial/index.html`](reports/display-2022-trial/index.html)。
+**儲存庫資料範圍：** 版控只追蹤可重播的精簡快照（`data/market-2011-2023`、`data/companies-2022`、`data/companies-6251-2022-case`、`data/companies-conversion-2022-case`、`data/pit-cases-20261208`）、`config/watchlist.csv`、`examples/` 的範例輸入與 `reports/` 的已完成報告；其餘大型原始資料、快取與暫存輸出（如面板個股快照 `data/companies-panel-expanded-2022`、`examples/.twse-raw-cache`）不進版控，可用下方指令重建。展示版頁面可直接開啟 [`reports/display-2022-trial/index.html`](reports/display-2022-trial/index.html)。
 
 ## 專案文件
 
-[使用手冊](docs/user-guide.md) · [產品需求與驗收](docs/PRD.md) · [技術架構與審查](docs/architecture.md) · [可行性評估與開發計畫](docs/development-plan.md) · [展示版 QA](docs/display-qa-20261219.md) · [台股觀察室 R0–R1 QA](docs/observatory-qa-20261220.md) · [每日盤前運行 QA](docs/daily-qa-20261219.md) · [前瞻帳本規格](docs/forward-ledger-design.md) · [成本與帳本 QA](docs/cost-model-qa-20261217.md) · [專案規則](AGENTS.md) · [接手記憶](MEMORY.md)
+[使用手冊](docs/user-guide.md) · [產品需求與驗收](docs/PRD.md) · [技術架構與審查](docs/architecture.md) · [可行性評估與開發計畫](docs/development-plan.md) · [展示版 QA](docs/display-qa-20261219.md) · [台股觀察室 R0–R1.1 QA](docs/observatory-qa-20261220.md) · [每日盤前運行 QA](docs/daily-qa-20261219.md) · [前瞻帳本規格](docs/forward-ledger-design.md) · [成本與帳本 QA](docs/cost-model-qa-20261217.md) · [專案規則](AGENTS.md) · [接手記憶](MEMORY.md)
 
 ## 執行
 
@@ -45,25 +45,28 @@ open reports/display-2022-trial/index.html
 - 輸出目錄含 `index.html`、`display.json` 與 `manifest.json`，採不可覆寫發布；重跑請指定新目錄。`--companies` 可省略（只顯示市場卡），`--stock` 可指定觀察股子集；`--evidence` 須搭配 `--companies`。
 - 這是既有歷史快照的重播，不是 2022 年盤前即時封存，也不含每日更新、排程、前瞻帳本寫入或策略驗收；2024–2025 保留期未開啟。
 
-## 台股觀察室（R1 唯讀互動版）
+## 台股觀察室（R1.1 五分頁唯讀互動版）
 
-`observe` 把既有展示包變成可直接離線開啟的互動頁：日期切換、搜尋觀察清單、點個股開詳情彈窗、收盤與均線走勢、壓力拆解、人工證據、修復觀察，以及可點擊的名詞白話卡、頁面說明、說明中心與三步新手導覽。它只讀既有快照，不連網、不重算交易規則、不寫入前瞻帳本或私人帳戶，也不需要新增套件。
+`observe` 把既有展示包變成可直接離線開啟的互動頁，操作方式對齊 AntiGravity V2：左側「控制中心」（決策日期、實驗資金試算、自選股設定、說明與資料）＋上方快速檢視個股＋五個分頁（市場體制與總經脈動／產業動能移轉場／雙層選股與建議配置／個股深度透視 (X-Ray)／歷史推估與即時印證中心）。它只讀既有快照與觀察清單 CSV，不連網、不重算交易規則、不寫入前瞻帳本或私人帳戶，也不需要新增套件。
 
 ```sh
 uv run --locked --offline stock-research observe \
   --snapshot data/market-2011-2023 \
-  --companies data/companies-2022 \
+  --companies data/companies-panel-expanded-2022 \
   --evidence examples/company-evidence-2022.csv \
+  --watchlist config/watchlist.csv \
   --date 2022-10-12 --date 2022-11-16 \
-  --output reports/observatory-2022-trial
-open reports/observatory-2022-trial/index.html
+  --output reports/observatory-2022-trial-v1.1
+open reports/observatory-2022-trial-v1.1/index.html
 ```
 
-- 產物含 `index.html`、`observatory.json` 與 `manifest.json`，沿用不可覆寫發布；重跑請指定新目錄。實際試用版：[`reports/observatory-2022-trial/index.html`](reports/observatory-2022-trial/index.html)。
+- 產物含 `index.html`、`observatory.json` 與 `manifest.json`，沿用不可覆寫發布；重跑請指定新目錄。實際試用版：[`reports/observatory-2022-trial-v1.1/index.html`](reports/observatory-2022-trial-v1.1/index.html)；R1 初版保留在 `reports/observatory-2022-trial/`。
+- 觀察池由 `config/watchlist.csv` 提供（59 檔；欄位 `code,name,group,segment,my_watchlist`，預設自選 10 檔）。`--watchlist` 須搭配 `--companies`；CSV 即觀察範圍，股票須在個股快照內。頁面第 3 分頁可用 ☆ 切換自選（存瀏覽器 localStorage）、匯出 CSV 或恢復預設；永久修改編輯 CSV 後重跑即可。
 - 固定案例同 D0：2022-10-12 最高風險／0%、1216 低／2330 中；2022-11-16 修復／50%、1216 低／2330 高，並在 2330 圖上標出 2022-09-27 風險事件起日。
-- 圖表只畫到決策日前一交易日（含）以前的收盤與成交金額；因快照沒有完整開高低與成交股數，R1 是**收盤折線圖＋均線＋成交金額柱狀圖，不是 K 線圖**。MA5／MA20／MA60 先在完整可用序列計算再裁切顯示區間，切換 1M／3M／6M／1Y／全部不改變規則或卡片數字。
-- 目前內建 1216 統一、2330 台積電名稱；其他觀察股可用 `--name 代號=公司名` 指定。說明詞庫集中於 `src/stock_research/help_content.py`（23 則名詞卡、4 則頁面說明、3 步導覽、4 個外部來源），未來私人帳戶與回饋送出屬 R2。
-- 實作、R0 盤點、角色／資料界線、34 項 Chrome headless 互動檢查與已知缺口見[台股觀察室 R0–R1 QA](docs/observatory-qa-20261220.md)。仍非即時行情、非選股排名、非估值、非交易建議；2024–2025 保留期未開啟。
+- 新增衍生資料：大盤收盤與 MA20／MA60（`market_series`）、個股 20／60 日報酬與站上 MA20／MA60（`metrics`）、產業中位數報酬與站上 MA20 比例（`industry`）；皆只用截止日前已裁切收盤序列，不足回空值。
+- 圖表只畫到決策日前一交易日（含）以前的收盤與成交金額；因快照沒有完整開高低與成交股數，仍是**收盤折線圖＋均線＋成交金額柱狀圖，不是 K 線圖**。K 線、布林、RSI／MACD、月營收年增率、公允價值帶與六格總經欄位明確標「尚未接入」，不填估計值；第 2 分頁不是 AntiGravity 動能分數；實驗室只做「資金 × 市場上限」算術，個股配置與張數尚未放行。
+- 說明詞庫集中於 `src/stock_research/help_content.py`（28 則名詞卡、6 則頁面說明、4 步導覽、4 個外部來源）；第 1 分頁大盤圖、第 2 分頁產業與第 3 分頁實驗室試算屬 R1.1。私人帳戶與回饋送出屬 R2。
+- 實作、R0 盤點、角色／資料界線、171 項測試、80 項 Chrome headless 互動檢查與已知缺口見[台股觀察室 R0–R1.1 QA](docs/observatory-qa-20261220.md)。仍非即時行情、非選股排名、非估值、非交易建議；2024–2025 保留期未開啟。
 
 ## 每日盤前運行（D1 最小切片，尚未排程）
 

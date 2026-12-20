@@ -17,7 +17,9 @@ from .daily import DEFAULT_LOOKBACK_DAYS, DEFAULT_STOCKS, daily_run
 from .data import TAIPEI, digest, read_snapshot, sync
 from .display import build_display, write_display
 from .market import decisions, market_days, stress_labels
-from .observatory import build_observatory, load_series, write_observatory
+from .observatory import (
+    build_observatory, load_market_series, load_series, read_watchlist, write_observatory,
+)
 from .pit_cases import case_as_of, sync_cases
 from .pit_screen import read_listings, screen_cases, summarize_screen
 from .report import risk_card, write_reports
@@ -75,6 +77,10 @@ def arguments():
     observe.add_argument("--stock", action="append", default=[])
     observe.add_argument("--evidence", type=Path)
     observe.add_argument("--name", action="append", default=[], metavar="代號=公司名")
+    observe.add_argument(
+        "--watchlist", type=Path,
+        help="觀察清單 CSV（code,name,group,segment,my_watchlist）；檔案即觀察範圍，my_watchlist 標預設自選",
+    )
     observe.add_argument("--output", type=Path, required=True)
     daily = commands.add_parser(
         "daily", help="D1 每日盤前運行：擷取新資料、檢查截止、產生頁面並寫入前瞻帳本",
@@ -483,8 +489,17 @@ def run(args):
             print(f"已建立展示版：{args.output / 'index.html'}")
             return
         if args.command == "observe":
-            payload = _display_payload(args, db, days, states, manifest, snapshot_id)
+            watchlist_rows, watchlist_id = None, None
             names = {}
+            if args.watchlist:
+                if not args.companies:
+                    raise ValueError("--watchlist 須搭配 --companies")
+                watchlist_rows, watchlist_id = read_watchlist(args.watchlist)
+                args.stock = [row["code"] for row in watchlist_rows]
+                names.update({
+                    row["code"]: row["name"] for row in watchlist_rows if row["name"]
+                })
+            payload = _display_payload(args, db, days, states, manifest, snapshot_id)
             for item in args.name:
                 if "=" not in item:
                     raise ValueError(f"--name 格式須為 代號=公司名：{item}")
@@ -494,7 +509,18 @@ def run(args):
                     raise ValueError(f"--name 公司名不得空白：{item}")
                 names[code] = name
             series = load_series(db, payload)
-            bundle = build_observatory(payload, series, names=names)
+            bundle = build_observatory(
+                payload, series,
+                names=names,
+                universe=watchlist_rows,
+                default_watchlist=(
+                    [row["code"] for row in watchlist_rows if row["my_watchlist"]]
+                    if watchlist_rows is not None else None
+                ),
+                watchlist_source=str(args.watchlist) if args.watchlist else None,
+                watchlist_sha256=watchlist_id,
+                market_series=load_market_series(db, payload),
+            )
             write_observatory(args.output, bundle)
             print(f"已建立台股觀察室：{args.output / 'index.html'}")
             return

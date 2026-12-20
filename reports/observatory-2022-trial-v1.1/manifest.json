@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "scope": "台股觀察室（R1.1 唯讀互動版）：以既有快照呈現市場風險卡、觀察清單、個股觀察卡、收盤走勢與名詞說明；非即時行情、非選股排名、非估值、非交易建議，且不寫入任何帳本",
+  "ui_version": "observatory-r1.1-20261220",
+  "readonly": true,
+  "dates": [
+    "2022-10-12",
+    "2022-11-16"
+  ],
+  "market_snapshot_sha256": "b827cef3687b57e4e0ecf130a47ef51bdc64b3c91f495bcff10b1d8f88e27f1d",
+  "company_snapshot_sha256": "2bfee5f23a21149ef8c9cbab307b5ede1b431183480794fdb2516cae2917c2db",
+  "evidence_sha256": "57812a4e9c68f1077218d3094bff9bd2c23cd3cb35c4dd56757a971e5f351bfe",
+  "code_sha256": "5234efc7ce5839c45c3ea0bd37950189af6c17774be77c1f4868f2d2a5bc08f2",
+  "display_code_sha256": "5234efc7ce5839c45c3ea0bd37950189af6c17774be77c1f4868f2d2a5bc08f2",
+  "watchlist_source": "config/watchlist.csv",
+  "watchlist_sha256": "d30130bb91c8178934598c8c1fd815343aab55f70f27b9e2e1441a19eb9864fa",
+  "universe_count": 59,
+  "default_watchlist_count": 10,
+  "help_terms": 28,
+  "files": {
+    "index.html": "5033ed0cc0fe519376e19a93922546f4dc2fe80ab4f43a5e8fa05e3fe0cc7a59",
+    "observatory.json": "600a5b01c4e27c512d7cd124aa77ff0cb3b22d10e10e24d5fa479e9a1b24aa7c"
+  }
+}
