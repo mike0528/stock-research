@@ -17,6 +17,7 @@ from .daily import DEFAULT_LOOKBACK_DAYS, DEFAULT_STOCKS, daily_run
 from .data import TAIPEI, digest, read_snapshot, sync
 from .display import build_display, write_display
 from .market import decisions, market_days, stress_labels
+from .observatory import build_observatory, load_series, write_observatory
 from .pit_cases import case_as_of, sync_cases
 from .pit_screen import read_listings, screen_cases, summarize_screen
 from .report import risk_card, write_reports
@@ -65,6 +66,16 @@ def arguments():
     display.add_argument("--stock", action="append", default=[])
     display.add_argument("--evidence", type=Path)
     display.add_argument("--output", type=Path, required=True)
+    observe = commands.add_parser(
+        "observe", help="產生台股觀察室唯讀互動頁（點股詳情、收盤走勢、就地名詞說明）",
+    )
+    observe.add_argument("--snapshot", type=Path, required=True)
+    observe.add_argument("--date", type=date.fromisoformat, action="append", required=True)
+    observe.add_argument("--companies", type=Path)
+    observe.add_argument("--stock", action="append", default=[])
+    observe.add_argument("--evidence", type=Path)
+    observe.add_argument("--name", action="append", default=[], metavar="代號=公司名")
+    observe.add_argument("--output", type=Path, required=True)
     daily = commands.add_parser(
         "daily", help="D1 每日盤前運行：擷取新資料、檢查截止、產生頁面並寫入前瞻帳本",
     )
@@ -137,6 +148,61 @@ def arguments():
     screen.add_argument("--min-turnover", type=float, required=True)
     screen.add_argument("--min-ratio", type=float, required=True)
     return parser
+
+
+def _display_payload(args, db, days, states, manifest, snapshot_id):
+    requested_dates = sorted(set(args.date))
+    observed_days = {row.day for row in days}
+    missing_dates = [day for day in requested_dates if day not in observed_days]
+    if missing_dates:
+        raise ValueError(f"快照沒有此台股交易日：{missing_dates[0]}")
+    company_manifest, company_id, cards_by_date = None, None, {}
+    evidence, evidence_id = [], None
+    if args.companies:
+        company_manifest, company_id = read_companies(args.companies, snapshot_id, db)
+        codes = sorted({stock_code(code) for code in args.stock}) or sorted(
+            company_manifest["coverage"]
+        )
+        if not set(codes) <= company_manifest["coverage"].keys():
+            raise ValueError("至少一個指定個股沒有在個股快照內")
+        if not all(
+            date.fromisoformat(company_manifest["start"]) <= day
+            <= date.fromisoformat(company_manifest["end"])
+            for day in requested_dates
+        ):
+            raise ValueError("決策日期須落在個股快照範圍內")
+        evidence, evidence_id = read_evidence(args.evidence)
+        for day in requested_dates:
+            stress_entry = (
+                last_stress_entry(days, states, day)
+                if states[day][1] == "修復" else None
+            )
+            cards_by_date[day] = company_cards(
+                db, days, day, codes, evidence, stress_entry=stress_entry,
+            )
+    elif args.stock or args.evidence:
+        raise ValueError("--stock 與 --evidence 須搭配 --companies")
+    stress_by_date = {
+        day: (
+            last_stress_entry(days, states, day)
+            if states[day][1] == "修復" else None
+        )
+        for day in requested_dates
+    }
+    return build_display(
+        days, states, requested_dates, snapshot_id,
+        market_manifest=manifest,
+        cards_by_date=cards_by_date,
+        company_id=company_id, company_manifest=company_manifest,
+        evidence_id=evidence_id, evidence_count=len(evidence),
+        evidence_source=str(args.evidence) if args.evidence else None,
+        stress_by_date=stress_by_date,
+        inputs={
+            "market_snapshot": str(args.snapshot),
+            "company_snapshot": str(args.companies) if args.companies else None,
+            "evidence": str(args.evidence) if args.evidence else None,
+        },
+    )
 
 
 def run(args):
@@ -412,60 +478,25 @@ def run(args):
         days = market_days(db)
         states = decisions(days)
         if args.command == "display":
-            requested_dates = sorted(set(args.date))
-            observed_days = {row.day for row in days}
-            missing_dates = [day for day in requested_dates if day not in observed_days]
-            if missing_dates:
-                raise ValueError(f"快照沒有此台股交易日：{missing_dates[0]}")
-            company_manifest, company_id, cards_by_date = None, None, {}
-            evidence, evidence_id = [], None
-            if args.companies:
-                company_manifest, company_id = read_companies(args.companies, snapshot_id, db)
-                codes = sorted({stock_code(code) for code in args.stock}) or sorted(
-                    company_manifest["coverage"]
-                )
-                if not set(codes) <= company_manifest["coverage"].keys():
-                    raise ValueError("至少一個指定個股沒有在個股快照內")
-                if not all(
-                    date.fromisoformat(company_manifest["start"]) <= day
-                    <= date.fromisoformat(company_manifest["end"])
-                    for day in requested_dates
-                ):
-                    raise ValueError("決策日期須落在個股快照範圍內")
-                evidence, evidence_id = read_evidence(args.evidence)
-                for day in requested_dates:
-                    stress_entry = (
-                        last_stress_entry(days, states, day)
-                        if states[day][1] == "修復" else None
-                    )
-                    cards_by_date[day] = company_cards(
-                        db, days, day, codes, evidence, stress_entry=stress_entry,
-                    )
-            elif args.stock or args.evidence:
-                raise ValueError("--stock 與 --evidence 須搭配 --companies")
-            stress_by_date = {
-                day: (
-                    last_stress_entry(days, states, day)
-                    if states[day][1] == "修復" else None
-                )
-                for day in requested_dates
-            }
-            payload = build_display(
-                days, states, requested_dates, snapshot_id,
-                market_manifest=manifest,
-                cards_by_date=cards_by_date,
-                company_id=company_id, company_manifest=company_manifest,
-                evidence_id=evidence_id, evidence_count=len(evidence),
-                evidence_source=str(args.evidence) if args.evidence else None,
-                stress_by_date=stress_by_date,
-                inputs={
-                    "market_snapshot": str(args.snapshot),
-                    "company_snapshot": str(args.companies) if args.companies else None,
-                    "evidence": str(args.evidence) if args.evidence else None,
-                },
-            )
+            payload = _display_payload(args, db, days, states, manifest, snapshot_id)
             write_display(args.output, payload)
             print(f"已建立展示版：{args.output / 'index.html'}")
+            return
+        if args.command == "observe":
+            payload = _display_payload(args, db, days, states, manifest, snapshot_id)
+            names = {}
+            for item in args.name:
+                if "=" not in item:
+                    raise ValueError(f"--name 格式須為 代號=公司名：{item}")
+                code, name = item.split("=", 1)
+                code, name = stock_code(code.strip()), name.strip()
+                if not name:
+                    raise ValueError(f"--name 公司名不得空白：{item}")
+                names[code] = name
+            series = load_series(db, payload)
+            bundle = build_observatory(payload, series, names=names)
+            write_observatory(args.output, bundle)
+            print(f"已建立台股觀察室：{args.output / 'index.html'}")
             return
         if args.command == "card":
             observed = next((row for row in days if row.day == args.date), None)

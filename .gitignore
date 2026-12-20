@@ -14,6 +14,7 @@ data/*
 !data/pit-cases-20261208/
 reports/*
 !reports/display-2022-trial/
+!reports/observatory-2022-trial/
 !reports/company-risk-2022/
 !reports/market-2012-2018/
 !reports/market-2019-2023/

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "台股觀察室（R1 唯讀互動版）：以既有快照呈現市場風險卡、個股觀察卡、收盤走勢與名詞說明；非即時行情、非選股排名、非估值、非交易建議，且不寫入任何帳本",
+  "ui_version": "observatory-r1-20261220",
+  "readonly": true,
+  "dates": [
+    "2022-10-12",
+    "2022-11-16"
+  ],
+  "market_snapshot_sha256": "b827cef3687b57e4e0ecf130a47ef51bdc64b3c91f495bcff10b1d8f88e27f1d",
+  "company_snapshot_sha256": "852fdc0e2f68b86ee5a32a14b238ac445883ba4681a472227b044ad97aee6218",
+  "evidence_sha256": "57812a4e9c68f1077218d3094bff9bd2c23cd3cb35c4dd56757a971e5f351bfe",
+  "code_sha256": "53470ff81ccfedb35abbb57262f95a0f91e38cf615a033b3e22355758b606682",
+  "display_code_sha256": "53470ff81ccfedb35abbb57262f95a0f91e38cf615a033b3e22355758b606682",
+  "help_terms": 23,
+  "files": {
+    "index.html": "fd9d1f0d27631bf01f81d765a1334affcfd748ae2d04b0441340b6950ff6f979",
+    "observatory.json": "809265c61baf30690392f76d2426f2ac23b0ed4ff132dd6fa5e61be066e90cb3"
+  }
+}
